@@ -7,7 +7,7 @@
     <meta name="description" content="Fast&Smart Services (Porto Mantovano): consulenze informatiche, formazione online, corsi PES/PAV/PEI (CEI 11-27) e sicurezza sul lavoro (D.Lgs. 81/08), sviluppo di app su misura, intelligenza artificiale consapevole con il metodo ROCO+F, lezioni di matematica ed elettrotecnica.">
     <meta name="theme-color" content="#06041a">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306041a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%2300F0FF'%3EF%26S%3C/text%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23FF007A' stroke-width='3'/%3E%3C/svg%3E">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Fast&Smart Services","url":"https://fsservices.github.io/Fast-SmartServices/","image":"https://fsservices.github.io/Fast-SmartServices/logo.png","founder":{"@type":"Person","name":"Federica Capaldini"},"address":{"@type":"PostalAddress","addressLocality":"Porto Mantovano","addressRegion":"MN","addressCountry":"IT"},"sameAs":["https://www.instagram.com/fast_smart_services/","https://www.linkedin.com/in/federicacapaldini"],"description":"Consulenze informatiche, formazione online, corsi PES/PAV/PEI e sicurezza sul lavoro, sviluppo di app su misura, lezioni private."}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Fast&Smart Services","url":"https://fsservices.github.io/Fast-SmartServices/","image":"https://fsservices.github.io/Fast-SmartServices/logo.png","address":{"@type":"PostalAddress","addressLocality":"Porto Mantovano","addressRegion":"MN","addressCountry":"IT"},"sameAs":["https://www.instagram.com/fast_smart_services/","https://www.linkedin.com/in/federicacapaldini"],"description":"Consulenze informatiche, formazione online, corsi PES/PAV/PEI e sicurezza sul lavoro, sviluppo di app su misura, lezioni private."}</script>
     <meta property="og:type" content="website">
     <meta property="og:title" content="Fast&amp;Smart Services | Consulenze informatiche e formazione">
     <meta property="og:description" content="Consulenze informatiche, formazione online, corsi PES/PAV/PEI, sicurezza sul lavoro, ripetizioni e metodo di studio.">
@@ -52,7 +52,6 @@
         .section-title { font-size: clamp(1.05rem, 3.6vw, 1.9rem); line-height: 1.6; font-weight: 400; letter-spacing: 0; }
         .section-subtitle { font-size: 0.75rem; line-height: 1.6; }
         .hero-lane { margin-top: 1.5rem; }
-        .pac-lane { display: block; width: 100%; height: 64px; pointer-events: none; }
         .bg-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             /* sfondo arcade: griglia da labirinto blu + puntini gialli come nei videogiochi */
@@ -226,8 +225,17 @@
         .filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: -1.6rem 0 2.2rem; }
         .filters .btn-cta.f-on { background: rgba(255,0,122,0.55); color: #fff; }
         .service-card.hide { display: none; }
-        .services-grid.filtered .pac-lane { display: none !important; }
-        @media (max-width: 968px) { .term, .badges { margin-left: auto; margin-right: auto; } .badges { justify-content: center; } }
+        .services-grid.filtered        @media (max-width: 968px) { .term, .badges { margin-left: auto; margin-right: auto; } .badges { justify-content: center; } }
+
+
+        /* ===== Tasti allineati a sinistra ===== */
+        .hero-actions, .filters, .social { justify-content: flex-start !important; }
+        #submit-btn { margin: 0.5rem 0 0 !important; }
+        .fab { left: 16px; transform: translate(0, 140%); }
+        .fab.show, .fab.show:hover { transform: translate(0, 0); }
+        .fab.show:hover { transform: scale(1.1); transform-origin: left center; }
+        footer .container { text-align: left; }
+        @media (max-width: 968px) { .hero-grid { text-align: left !important; } .hero-actions, .badges { justify-content: flex-start !important; } .term, .badges { margin-left: 0 !important; margin-right: auto; } .hero-desc { margin-left: 0 !important; } }
 
         /* Hero */
         .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 6rem; }
@@ -277,8 +285,7 @@
         /* Servizi */
         .services-section { padding: 8rem 0; }
         .services-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem 2rem; }
-        .services-grid .pac-lane { grid-column: 1 / -1; height: 52px; }
-        .d-only { display: none !important; }
+        .services-grid        .d-only { display: none !important; }
         @media (min-width: 1000px) { .services-grid { grid-template-columns: repeat(3, 1fr); } .d-only { display: block !important; } .m-only { display: none !important; } }
         .service-card {
             background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 16px;
@@ -366,7 +373,7 @@
             .hero-actions { justify-content: center; }
             .hero-desc { margin-left: auto; margin-right: auto; }
             .hero-logo { display: none; }
-            .ball-slot { display: block; height: 230px; margin: 0.2rem 0 0.6rem; }
+            .ball-slot { display: block; height: 300px; margin: 1.6rem 0 0.6rem; }
             .hero { padding-bottom: 1rem; min-height: 0; padding-top: 5rem; }
             .form-grid { grid-template-columns: 1fr; }
             .form-group.full { grid-column: span 1; }
@@ -411,14 +418,6 @@
                         <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>fast&amp;smart.exe</span></div>
                             <p class="hero-desc">Fast&amp;Smart Services offre consulenze informatiche, formazione online, corsi secondo il decreto interministeriale del 6 marzo 2013 (corsi PES/PAV/PEI secondo la norma CEI 11-27 e corsi sulla sicurezza sul lavoro (D.Lgs. 81/08)), corsi di metodo di studio per studenti e lezioni private in matematica, elettrotecnica ed elettronica.</p>
                         </div>
-                        <div class="hero-actions">
-                            <a href="#contatti" class="btn-cta">Contattaci</a>
-                            <a href="#servizi" class="btn-cta">Servizi</a>
-                        </div>
-                        <ul class="badges" aria-label="Aree di competenza">
-                            <li>CEI 11-27</li><li>D.Lgs. 81/08</li><li>D.I. 6/3/2013</li><li>ROCO+F&trade;</li><li>Porto Mantovano (MN)</li>
-                        </ul>
-                        <canvas class="pac-lane hero-lane" aria-hidden="true"></canvas>
                     </div>
                     <div class="hero-logo">
                         <img src="logo.png" alt="Logo Fast&Smart Services" onerror="this.parentElement.style.display='none'">
@@ -459,7 +458,6 @@
                         </div>
                     </div>
 
-                    <canvas class="pac-lane m-only" aria-hidden="true"></canvas>
 
 
                     <div class="service-card reveal" data-cat="informatica">
@@ -473,7 +471,6 @@
                         </div>
                     </div>
 
-                    <canvas class="pac-lane m-only" aria-hidden="true"></canvas>
 
 
                     <div class="service-card reveal" data-cat="informatica">
@@ -486,8 +483,6 @@
                         </div>
                     </div>
 
-                    <canvas class="pac-lane d-only" aria-hidden="true"></canvas>
-<canvas class="pac-lane m-only" aria-hidden="true"></canvas>
 
 
                     <div class="service-card reveal" data-cat="sicurezza">
@@ -507,7 +502,6 @@
                         </div>
                     </div>
 
-                    <canvas class="pac-lane m-only" aria-hidden="true"></canvas>
 
 
                     <div class="service-card reveal" data-cat="studio">
@@ -522,7 +516,6 @@
                         </div>
                     </div>
 
-                    <canvas class="pac-lane m-only" aria-hidden="true"></canvas>
 
 
                     <div class="service-card reveal" data-cat="studio">
@@ -536,8 +529,6 @@
                         </div>
                     </div>
 
-                    <canvas class="pac-lane d-only" aria-hidden="true"></canvas>
-<canvas class="pac-lane m-only" aria-hidden="true"></canvas>
 
 
                     <div class="service-card reveal" data-cat="informatica">
@@ -553,7 +544,6 @@
                         </div>
                     </div>
 
-                    <canvas class="pac-lane m-only" aria-hidden="true"></canvas>
 
                     <div class="service-card reveal" data-cat="informatica">
                         <div class="card-icon">📱</div>
@@ -584,7 +574,6 @@
                     <div class="step reveal"><div class="step-n">02</div><h3>Ne parliamo</h3><p>Ti rispondiamo e definiamo insieme obiettivi, tempi e modalità.</p></div>
                     <div class="step reveal"><div class="step-n">03</div><h3>Si parte</h3><p>Il servizio viene svolto con le modalità concordate, con un riferimento diretto per tutto il percorso.</p></div>
                 </div>
-                <div class="about-strip reveal"><strong>Federica Capaldini</strong> &mdash; ingegnere elettrico e docente, con oltre 20 anni di esperienza nell'industria: competenza tecnica e didattica nello stesso professionista.</div>
             </div>
         </section>
 
@@ -836,14 +825,14 @@
         const isSmall = () => window.innerWidth <= 968;     // smartphone e tablet in verticale: la palla sta nel suo spazio sotto il testo
         let bs = 1;                                          // scala della palla
         function placeBall() {
-            const x = 15, y = 2;
-            bs = 1;
+            const x = 17.5, y = 4.5;
+            bs = 1.45;                                           // palla grande nella home
             icosahedron.position.set(x, y, -5);
             nodesGroup.position.set(x, y, -5);
             hang.scale.y = 1;
-            hang.position.set(x, y + BALL_R + 20, -5);
-            icosahedron.scale.set(1, 1, 1);
-            faceMat.opacity = 1; tileMat.opacity = 1; innerMat.opacity = 1;   // colori pieni su tutti gli schermi
+            hang.position.set(x, y + (BALL_R + 2.45) * bs + 20, -5);
+            icosahedron.scale.set(bs, bs, bs);
+            faceMat.opacity = 1; tileMat.opacity = 1; innerMat.opacity = 1;
         }
         // su schermi piccoli la palla segue il suo spazio nella pagina (scorre con essa, mai dietro al testo)
         const _ray = new THREE.Raycaster();
@@ -853,8 +842,8 @@
             camera.updateMatrixWorld();
             const vis = 2 * (camera.position.z + 5) * Math.tan(camera.fov * Math.PI / 360);   // altezza visibile a z=-5
             const pxPerUnit = window.innerHeight / vis;
-            const want = Math.min(r.width, r.height) * 0.46 / pxPerUnit;                    // raggio desiderato in unità
-            bs = Math.max(0.5, Math.min(1.4, want / BALL_R));
+            const want = Math.min(r.width, r.height) * 0.44 / pxPerUnit;                    // raggio desiderato in unità
+            bs = Math.max(0.5, Math.min(1.6, want / BALL_R));
             _ray.setFromCamera(new THREE.Vector2(((r.left + r.width / 2) / window.innerWidth) * 2 - 1, -(((r.top + r.height / 2) / window.innerHeight) * 2 - 1)), camera);
             const o = _ray.ray.origin, d = _ray.ray.direction, t = (-5 - o.z) / d.z;
             const x = o.x + d.x * t, y = o.y + d.y * t;
@@ -862,7 +851,7 @@
             icosahedron.position.set(x, y, -5);
             nodesGroup.position.set(x, y, -5);
             hang.scale.y = 0.07;                                  // filo corto: non attraversa il testo
-            hang.position.set(x, y + BALL_R * bs + 20 * 0.07, -5);
+            hang.position.set(x, y + (BALL_R + 2.45) * bs + 20 * 0.07, -5);
         }
         placeBall();
 
@@ -874,8 +863,52 @@
             mouseY = (event.clientY / window.innerHeight - 0.5) * 2;
         });
 
+        // ===== Pallina di Natale argentata con il logo =====
+        tiles.visible = false;                                          // niente più specchietti da discoteca
+        icosahedron.children.forEach((c) => { if (c !== tiles) c.visible = false; });
+        scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+        const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(-12, 16, 24); scene.add(sun);
+        const fill = new THREE.PointLight(0x9fe8ff, 0.5, 80); fill.position.set(30, -5, 10); scene.add(fill);
+        (function makeBauble() {
+            const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+            const g = c.getContext('2d');
+            const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#00D8FF'); gr.addColorStop(0.5, '#5b5cff'); gr.addColorStop(1, '#FF007A');
+            g.fillStyle = gr; g.fillRect(0, 0, 1024, 512);
+            // scritta "BUONE FESTE" ripetuta su due lati: mentre la palla gira si legge sempre
+            g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+            [256, 768].forEach((cx) => {
+                [['BUONE', 212], ['FESTE', 304]].forEach(([w, y]) => {
+                    g.font = '900 80px Montserrat, Arial, sans-serif';
+                    g.lineWidth = 8; g.strokeStyle = 'rgba(11,18,64,0.85)'; g.strokeText(w, cx, y);
+                    g.fillStyle = '#ffffff'; g.fillText(w, cx, y);
+                });
+            });
+            const tex = new THREE.CanvasTexture(c);
+            const ball = new THREE.Mesh(new THREE.SphereGeometry(BALL_R, 48, 36), new THREE.MeshPhongMaterial({ map: tex, shininess: 200, specular: 0x8a909a }));
+            const gold = new THREE.MeshPhongMaterial({ color: 0xaeb5be, shininess: 240, specular: 0xffffff });
+            const cap = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.35, 1.5, 24), gold); cap.position.y = BALL_R + 0.55;
+            const loop = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.14, 12, 32), gold); loop.position.y = BALL_R + 1.7;
+            icosahedron.add(ball, cap, loop);
+            hang.material.color.set(0xc9d0d8);
+            // cornice argentata attorno al logo
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(COIN_R + 0.2, 0.2, 14, 72), gold); ring.position.z = COIN_T / 2;
+            coin.add(ring);
+        })();
+        // neve che cade nella home
+        const SNOW_N = 170, snowPos = new Float32Array(SNOW_N * 3), snowSpd = new Float32Array(SNOW_N);
+        for (let i = 0; i < SNOW_N; i++) { snowPos[i*3] = (Math.random() - 0.5) * 90; snowPos[i*3+1] = (Math.random() - 0.5) * 60; snowPos[i*3+2] = -30 + Math.random() * 40; snowSpd[i] = 0.03 + Math.random() * 0.06; }
+        const snowGeo = new THREE.BufferGeometry(); snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+        scene.add(new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.45, transparent: true, opacity: 0.85, depthWrite: false })));
+        function updateSnow(t) {
+            for (let i = 0; i < SNOW_N; i++) {
+                snowPos[i*3+1] -= snowSpd[i]; snowPos[i*3] += Math.sin(t + i) * 0.01;
+                if (snowPos[i*3+1] < -30) snowPos[i*3+1] = 30;
+            }
+            snowGeo.attributes.position.needsUpdate = true;
+        }
+
         // ===== Clic sulla palla: si ferma e mostra bene il logo aziendale =====
-        let disco = false, coinK = 0;   // di base il logo sta davanti alla palla; con il clic si passa alla palla da discoteca
+        let disco = true, coinK = 0;   // disco=true: si legge "Buone Feste" sulla palla che gira; con il clic compare il logo
         let swingA = 0, swingW = 0, hovering = false;   // dondolo: angolo e velocità angolare
         const backing = new THREE.Mesh(new THREE.CircleGeometry(COIN_R + 0.35, 64),
             new THREE.MeshBasicMaterial({ color: 0x121B58, transparent: true, opacity: 0 }));
@@ -884,6 +917,7 @@
         coin.visible = false; scene.add(coin);
         const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
         function overBall(e) {
+            if (ballVis < 0.5) return false;
             ndc.set(e.clientX / window.innerWidth * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
             ray.setFromCamera(ndc, camera);
             return ray.ray.intersectSphere(new THREE.Sphere(icosahedron.position.clone(), BALL_R * bs), new THREE.Vector3()) !== null;
@@ -891,22 +925,30 @@
         const SKIP = 'a,button,input,textarea,select,label,.service-card,.contact-box,nav,header,footer';
         window.addEventListener('click', (e) => {
             if (e.target.closest && e.target.closest(SKIP)) return;
-            if (overBall(e)) { disco = !disco; swingW += 0.6; }
+            if (overBall(e)) { disco = !disco; swingW += 0.1; }
         });
         window.addEventListener('mousemove', (e) => {
             const t = e.target;
             const on = !(t.closest && t.closest(SKIP)) && overBall(e);
             document.body.style.cursor = on ? 'pointer' : '';
-            if (on && !hovering) swingW += (e.clientX < window.innerWidth * 0.5 || swingW > 0 ? 1 : -1) * 0.6;   // spinta all'ingresso
+            if (on && !hovering) swingW += (e.clientX < window.innerWidth * 0.5 || swingW > 0 ? 1 : -1) * 0.1;   // spinta all'ingresso
             hovering = on;
         });
 
+        const homeEl = document.getElementById('home');
+        let ballVis = 1;
         function animate() {
             requestAnimationFrame(animate);
+            // visibile solo nella home: sfuma quando si scorre verso servizi e contatti
+            const hb = homeEl.getBoundingClientRect().bottom;
+            ballVis = Math.max(0, Math.min(1, (hb - 120) / (window.innerHeight * 0.35)));
+            container.style.opacity = ballVis;
+            container.style.visibility = ballVis < 0.01 ? 'hidden' : 'visible';
             const TAU = Math.PI * 2;
-            icosahedron.rotation.y += 0.008;   // gira solo sul filo, come una vera palla da discoteca
+            icosahedron.rotation.y += 0.0035 * (1 - coinK);   // quando compare il logo la palla si ferma   // gira solo sul filo, come una vera palla da discoteca
+            if (icosahedron.userData.bow) icosahedron.userData.bow.rotation.y = -icosahedron.rotation.y;   // il fiocco resta sempre di fronte
             coinK += ((disco ? 0 : 1) - coinK) * 0.08;
-            sparkle(performance.now() / 1000);
+            updateSnow(performance.now() / 1000);
             // logo in primo piano, nitido, davanti alla palla
             coin.visible = coinK > 0.01;
             if (coin.visible) {
@@ -914,18 +956,18 @@
                 const persp = (camera.position.z - cz) / (camera.position.z - icosahedron.position.z);   // compensa la prospettiva: logo centrato sulla palla
                 coin.position.set(icosahedron.position.x * persp, icosahedron.position.y * persp, cz);
                 coin.rotation.set(0, 0, 0);
-                const sc = (0.55 + 0.45 * coinK) * 0.84 * bs; coin.scale.set(sc, sc, sc);
+                const sc = (0.55 + 0.45 * coinK) * 0.7 * bs; coin.scale.set(sc, sc, sc);
                 faceMat.opacity = coinK; backing.material.opacity = 0.9 * coinK;
             }
             const mx = mouseX, my = mouseY;
-            camera.position.x += (mx * 4 - camera.position.x) * 0.05;
-            camera.position.y += (-my * 4 - camera.position.y) * 0.05;
+            camera.position.x += (mx * 0.2 - camera.position.x) * 0.05;
+            camera.position.y += (-my * 0.2 - camera.position.y) * 0.05;
             camera.lookAt(scene.position);
             if (isSmall()) followHeroSpace(); else placeBall();
             // pendolo pesante: la palla oscilla attorno al punto di sospensione, lenta e poi si smorza
             const dt = 1 / 60;
             swingW += (-9 * swingA - 0.55 * swingW) * dt;                 // molla + attrito leggero
-            if (hovering && Math.abs(swingW) < 0.75) swingW += Math.sign(swingW || 1) * 0.015;   // finché il mouse è sopra continua a spingere
+            if (hovering && Math.abs(swingW) < 0.12) swingW += Math.sign(swingW || 1) * 0.003;   // finché il mouse è sopra continua a spingere
             swingA += swingW * dt;
             const hl = 40 * hang.scale.y;
             const px = hang.position.x, py = hang.position.y + hl / 2;        // punto di sospensione (cima del filo)
@@ -947,62 +989,7 @@
         });
 
     </script>
-    <script>
-        // ===== Pac-Man nelle corsie libere tra le sezioni =====
-        (function () {
-            const lanes = Array.from(document.querySelectorAll('canvas.pac-lane'));
-            const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const st = lanes.map((cv, i) => ({ cv, ctx: cv.getContext('2d'), dir: i % 2 ? -1 : 1, x: 0, mouth: 0, wait: 0, W: 0, H: 0, r: 0 }));
-            function size(o) {
-                const d = Math.min(window.devicePixelRatio || 1, 2);
-                o.W = o.cv.clientWidth; o.H = o.cv.clientHeight;
-                o.cv.width = o.W * d; o.cv.height = o.H * d;
-                o.ctx.setTransform(d, 0, 0, d, 0, 0);
-                o.r = o.W < 600 ? 15 : 20;
-                o.x = o.dir === 1 ? -o.r * 2 : o.W + o.r * 2;
-            }
-            // Sensi di marcia alternati tra le corsie VISIBILI: una va, la successiva viene
-            function assignDirs() {
-                let k = 0;
-                st.forEach((o) => {
-                    size(o);
-                    if (o.W > 0) {
-                        o.dir = (k % 2) ? -1 : 1; k++;
-                        o.x = o.dir === 1 ? -o.r * 2 : o.W + o.r * 2;
-                        o.wait = 0;
-                    }
-                });
-            }
-            assignDirs();
-            window.addEventListener('resize', assignDirs);
-            function draw(o) {
-                const { ctx, W, H, r } = o, y = H / 2, sp = W < 600 ? 2.2 : 3;
-                if (!W) { size(o); if (o.W) assignDirs(); return; }
-                ctx.clearRect(0, 0, W, H);
-                if (o.wait > 0) { o.wait--; return; }
-                o.x += sp * o.dir; o.mouth += 0.18;
-                const gap = r * 1.6;
-                ctx.fillStyle = 'rgba(0,240,255,0.85)';
-                for (let dx = 0; dx <= W; dx += gap) {
-                    if ((o.dir === 1 && dx > o.x + r) || (o.dir === -1 && dx < o.x - r)) {
-                        ctx.beginPath(); ctx.arc(dx, y, 3.2, 0, Math.PI * 2); ctx.fill();
-                    }
-                }
-                const open = (Math.sin(o.mouth) + 1) / 2 * 0.65 + 0.05;
-                const base = o.dir === 1 ? 0 : Math.PI;
-                ctx.save(); ctx.shadowColor = 'rgba(255,230,0,0.7)'; ctx.shadowBlur = 16;
-                ctx.fillStyle = '#FFE600'; ctx.beginPath(); ctx.moveTo(o.x, y);
-                ctx.arc(o.x, y, r, base + open, base + Math.PI * 2 - open);
-                ctx.closePath(); ctx.fill(); ctx.restore();
-                if ((o.dir === 1 && o.x > W + r * 2) || (o.dir === -1 && o.x < -r * 2)) {
-                    o.x = o.dir === 1 ? -r * 2 : W + r * 2; o.wait = 90; // ricomincia dallo stesso lato: il senso di marcia non cambia
-                }
-            }
-            function loop() { requestAnimationFrame(loop); st.forEach(draw); }
-            if (!still) loop();
-        })();
-    </script>
-    <script>
+        <script>
         // Scritta d'apertura "digitata" al computer, con cursore lampeggiante
         (function () {
             const p = document.querySelector('.hero-desc'); if (!p) return;
