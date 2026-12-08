@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fast&Smart Services | Consulenze informatiche e formazione</title>
-    <meta name="description" content="Fast&Smart Services: consulenze informatiche, formazione online, corsi PES/PAV/PEI (CEI 11-27) e corsi sulla sicurezza sul lavoro (D.Lgs. 81/08).">
+    <meta name="description" content="Fast&Smart Services: consulenze informatiche, formazione online, corsi PES/PAV/PEI (CEI 11-27), corsi sulla sicurezza sul lavoro (D.Lgs. 81/08), ripetizioni e metodo di studio.">
     <!-- Google Fonts: Montserrat & Rajdhani -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -255,7 +255,7 @@
                     <div>
                         <div class="hero-tag">Consulenza e formazione</div>
                         <h1 class="hero-title">Consulenze <span class="cyan-text">informatiche</span> e <span class="magenta-text">formazione</span></h1>
-                        <p class="hero-desc">Fast&amp;Smart Services offre consulenze informatiche, formazione online, corsi PES/PAV/PEI secondo la norma CEI 11-27 e corsi sulla sicurezza sul lavoro (D.Lgs. 81/08).</p>
+                        <p class="hero-desc">Fast&amp;Smart Services offre consulenze informatiche, formazione online, corsi PES/PAV/PEI secondo la norma CEI 11-27, corsi sulla sicurezza sul lavoro (D.Lgs. 81/08), ripetizioni e lezioni di metodo di studio.</p>
                         <div class="hero-actions">
                             <a href="#contatti" class="btn-cta">Contattaci</a>
                             <a href="#servizi" class="btn-secondary">Servizi</a>
@@ -320,6 +320,29 @@
                         </div>
                     </div>
 
+                    <div class="service-card reveal">
+                        <div class="card-icon">📐</div>
+                        <h3>Ripetizioni</h3>
+                        <p>Lezioni individuali per studenti, in presenza o online, su matematica, elettrotecnica, elettronica e informatica.</p>
+                        <div class="service-tags">
+                            <span class="tag">Matematica</span>
+                            <span class="tag">Elettrotecnica</span>
+                            <span class="tag">Elettronica</span>
+                            <span class="tag">Informatica</span>
+                        </div>
+                    </div>
+
+                    <div class="service-card reveal">
+                        <div class="card-icon">📚</div>
+                        <h3>Metodo di studio</h3>
+                        <p>Lezioni per imparare a organizzare lo studio: come pianificare il tempo, leggere e riassumere un testo, preparare verifiche e interrogazioni.</p>
+                        <div class="service-tags">
+                            <span class="tag">Organizzazione</span>
+                            <span class="tag">Riassunti e mappe</span>
+                            <span class="tag">Preparazione verifiche</span>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
@@ -337,13 +360,13 @@
                         ✓ Richiesta inviata con successo! Ti ricontatteremo a breve.
                     </div>
 
-                    <!-- Il form invia la richiesta via email tramite FormSubmit (nessun server PHP necessario) -->
-                    <form id="contact-form" action="https://formsubmit.co/b678cca566ee796767ddf2d5bc3f35b3" method="POST">
-                        <input type="hidden" name="_next" value="https://fsservices.github.io/Fast-SmartServices/?status=success#contatti">
-                        <input type="hidden" name="_subject" value="Nuova richiesta dal sito - Fast&Smart Services">
-                        <input type="hidden" name="_template" value="table">
-                        <input type="hidden" name="_captcha" value="false">
-                        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <!-- Il form invia la richiesta via email tramite Web3Forms (nessun server PHP necessario) -->
+                    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                        <input type="hidden" name="access_key" value="334bff09-dbb4-45f4-942f-86a277f56483">
+                        <input type="hidden" name="redirect" value="https://fsservices.github.io/Fast-SmartServices/?status=success#contatti">
+                        <input type="hidden" name="subject" value="Nuova richiesta dal sito - Fast&Smart Services">
+                        <input type="hidden" name="from_name" value="Sito Fast&Smart Services">
+                        <input type="checkbox" name="botcheck" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                         <div class="form-grid">
                             <div class="form-group">
@@ -365,6 +388,8 @@
                                     <option value="Consulenze Informatiche">Consulenze Informatiche</option>
                                     <option value="Formazione Online">Formazione Online</option>
                                     <option value="Sicurezza sul Lavoro D.Lgs. 81/08">Sicurezza sul Lavoro D.Lgs. 81/08</option>
+                                    <option value="Ripetizioni">Ripetizioni (matematica, elettrotecnica, elettronica, informatica)</option>
+                                    <option value="Metodo di studio">Lezioni di metodo di studio</option>
                                     <option value="Altro / Consulenza generale">Altro / Consulenza generale</option>
                                 </select>
                             </div>
@@ -388,17 +413,42 @@
     </div>
 
     <script>
-        // ===== Invio form via email (FormSubmit, compatibile con GitHub Pages) =====
-        // Dopo l'invio FormSubmit riporta qui con ?status=success: mostra la conferma
+        // ===== Invio form via email (Web3Forms, compatibile con GitHub Pages) =====
+        // Dopo l'invio Web3Forms riporta qui con ?status=success: mostra la conferma
         const form = document.getElementById('contact-form');
         const btn = document.getElementById('submit-btn');
         if (window.location.search.includes('status=success')) {
             document.getElementById('success-alert').classList.add('show');
         }
-        form.addEventListener('submit', () => {
+        const btnText = btn.textContent;
+        function resetBtn() { btn.disabled = false; btn.textContent = btnText; }
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
             btn.disabled = true;
             btn.textContent = 'Invio in corso...';
+            const alertBox = document.getElementById('success-alert');
+            try {
+                const data = Object.fromEntries(new FormData(form));
+                const r = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const j = await r.json();
+                if (j.success) {
+                    form.reset();
+                    alertBox.classList.add('show');
+                    alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    alert('Invio non riuscito: ' + (j.message || 'riprova tra poco.'));
+                }
+            } catch (err) {
+                alert('Invio non riuscito. Controlla la connessione e riprova.');
+            }
+            resetBtn();
         });
+        // Tornando indietro con il browser il pulsante non deve restare bloccato
+        window.addEventListener('pageshow', resetBtn);
 
         // ===== Comparsa elementi allo scroll =====
         const io = new IntersectionObserver((entries) => {
