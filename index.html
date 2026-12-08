@@ -19,8 +19,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         :root {
-            --bg-dark: #121B58;
-            --bg-card: rgba(22, 34, 110, 0.80);
+            --bg-dark: #06041a;
+            --bg-card: rgba(36, 58, 178, 0.88);
             --neon-cyan: #00F0FF;
             --neon-magenta: #FF007A;
             --celeste: #00C8FF;
@@ -56,8 +56,8 @@
             background-image:
                 radial-gradient(circle at 50% 0%, rgba(0, 200, 255, 0.20) 0%, transparent 55%),
                 radial-gradient(circle, rgba(255, 224, 102, 0.40) 2px, transparent 2.6px),
-                linear-gradient(rgba(70, 120, 255, 0.16) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(70, 120, 255, 0.16) 1px, transparent 1px);
+                linear-gradient(rgba(120, 90, 255, 0.20) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(120, 90, 255, 0.20) 1px, transparent 1px);
             background-size: 100% 100%, 56px 56px, 56px 56px, 56px 56px;
             background-position: 0 0, 28px 28px, 0 0, 0 0;
             z-index: 1; pointer-events: none;
@@ -69,11 +69,12 @@
         /* Header */
         header {
             position: fixed; top: 0; width: 100%; z-index: 100;
-            background: rgba(18, 27, 88, 0.92);
+            background: rgba(6, 4, 26, 0.92);
             backdrop-filter: blur(16px);
             border-bottom: 1px solid rgba(255, 0, 122, 0.2);
             padding: 0.8rem 0;
         }
+        .nav-links { margin-left: auto; }
         .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 
         .logo {
@@ -93,17 +94,18 @@
         .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.98rem; transition: all 0.3s ease; }
         .nav-links a:hover { color: var(--neon-cyan); text-shadow: 0 0 10px rgba(0, 240, 255, 0.8); }
 
-        /* tutti i pulsanti hanno lo stesso stile dei pulsanti social */
-        .btn-cta {
-            display: inline-block; cursor: pointer; background: transparent; color: #fff;
-            padding: 0.55rem 1.3rem; border: 1px solid rgba(255, 0, 122, 0.5); border-radius: 999px;
-            font-family: var(--font-main); font-weight: 600; font-size: 0.95rem; letter-spacing: 0; text-transform: none;
-            text-decoration: none; box-shadow: none; transition: transform 0.25s, box-shadow 0.25s, background 0.25s, border-color 0.25s;
+        /* tutti i pulsanti hanno lo stesso stile della scritta "Consulenza e formazione" */
+        .btn-cta, .social a {
+            display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+            background: rgba(255, 0, 122, 0.15); border: 1px solid var(--neon-magenta); color: var(--neon-cyan);
+            padding: 10px 24px; border-radius: 50px; font-family: var(--font-main);
+            font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; text-decoration: none;
+            box-shadow: 0 0 15px rgba(255, 0, 122, 0.3);
+            transition: transform 0.25s, box-shadow 0.25s, background 0.25s, color 0.25s;
         }
-        .btn-cta:hover, .btn-cta:focus-visible {
-            background: linear-gradient(90deg, #ff007a, #00d8ff); border-color: transparent; color: #fff;
-            transform: scale(1.12);
-            box-shadow: 0 0 14px rgba(255, 0, 122, 0.8), 0 0 34px rgba(0, 216, 255, 0.65);
+        .btn-cta:hover, .btn-cta:focus-visible, .social a:hover, .social a:focus-visible {
+            background: rgba(255, 0, 122, 0.45); color: #fff; transform: scale(1.14);
+            box-shadow: 0 0 18px rgba(255, 0, 122, 0.9), 0 0 42px rgba(0, 216, 255, 0.7);
         }
         .btn-cta:disabled { opacity: 0.6; cursor: wait; transform: none; box-shadow: none; }
         #submit-btn { display: block; margin: 0.5rem auto 0; }
@@ -173,6 +175,7 @@
         }
         .btn-secondary:hover { background: rgba(0, 240, 255, 0.15); color: var(--neon-cyan); box-shadow: 0 0 20px rgba(0, 240, 255, 0.5); }
 
+        .ball-slot { display: none; }
         .hero-logo { display: flex; justify-content: center; min-height: 380px; }
         .hero-logo img { display: none !important; } /* il logo ora gira in 3D nello sfondo */
         .hero-logo img {
@@ -257,19 +260,17 @@
         .form-group.full { grid-column: span 2; }
         label { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
         input, select, textarea {
-            background: rgba(18, 27, 88, 0.8); border: 1px solid rgba(255, 0, 122, 0.3);
+            background: rgba(6, 4, 26, 0.55); border: 1px solid rgba(0, 216, 255, 0.45);
             padding: 1rem; border-radius: 8px; color: var(--text-main);
             font-family: var(--font-main); font-size: 1rem; transition: all 0.3s ease;
             width: 100%; max-width: 100%;
         }
-        select option { background: #121B58; color: #fff; }
+        select option { background: #06041a; color: #fff; }
         input:focus, select:focus, textarea:focus { outline: none; border-color: var(--neon-cyan); box-shadow: 0 0 15px rgba(0, 240, 255, 0.4); }
         .honey { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
         .privacy-note { margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); text-align: center; }
 
         .social { display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap; margin-bottom:1.2rem; }
-        .social a { color:#fff; text-decoration:none; padding:0.55rem 1.3rem; border:1px solid rgba(255,0,122,0.5); border-radius:999px; font-weight:600; font-size:0.95rem; transition:all .25s; }
-        .social a:hover { background:linear-gradient(90deg,#ff007a,#00d8ff); border-color:transparent; }
         .course-list { margin: 0 0 1.5rem 1.1rem; padding: 0; color: var(--text-muted); font-size: 0.95rem; line-height: 1.55; }
         .course-list li { margin-bottom: 0.3rem; }
         .course-note { font-size: 0.85rem; color: var(--text-muted); border-left: 2px solid var(--neon-cyan); padding-left: 0.7rem; margin: 0 0 1.2rem; }
@@ -285,6 +286,8 @@
             .hero-actions { justify-content: center; }
             .hero-desc { margin-left: auto; margin-right: auto; }
             .hero-logo { display: none; }
+            .ball-slot { display: block; height: 230px; margin: 0.2rem 0 0.6rem; }
+            .hero { padding-bottom: 1rem; min-height: 0; padding-top: 5rem; }
             .form-grid { grid-template-columns: 1fr; }
             .form-group.full { grid-column: span 1; }
             .nav-links { display: none; }
@@ -306,12 +309,7 @@
         <!-- Header -->
         <header>
             <div class="container nav-inner">
-                <a href="#home" class="logo" aria-label="Fast&Smart Services">
-                    <!-- Carica il file logo.png nella stessa cartella di index.html su GitHub -->
-                    <img src="logo.png" alt="Fast&Smart Services"
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
-                    <span class="logo-fallback"><span class="logo-badge">F&amp;SS</span> Fast&amp;Smart Services</span>
-                </a>
+                <!-- logo in alto rimosso -->
                 <ul class="nav-links">
                     <li><a href="#home">Home</a></li>
                     <li><a href="#servizi">Servizi</a></li>
@@ -327,6 +325,7 @@
                     <div>
                         <div class="hero-tag">Consulenza e formazione</div>
                         <h1 class="hero-title">Consulenze <span class="cyan-text">informatiche</span> e <span class="magenta-text">formazione</span></h1>
+                        <div class="ball-slot" aria-hidden="true"></div>
                         <p class="hero-desc">Fast&amp;Smart Services offre consulenze informatiche, formazione online, corsi secondo il decreto interministeriale del 6 marzo 2013 (corsi PES/PAV/PEI secondo la norma CEI 11-27 e corsi sulla sicurezza sul lavoro (D.Lgs. 81/08)), corsi di metodo di studio per studenti e lezioni private in matematica, elettrotecnica ed elettronica.</p>
                         <div class="hero-actions">
                             <a href="#contatti" class="btn-cta">Contattaci</a>
@@ -486,7 +485,6 @@
                 <div class="contact-box reveal">
                     <div class="section-header" style="margin-bottom: 2rem;">
                         <div class="section-subtitle">Contatti</div>
-                        <h2 class="section-title">Scrivici</h2>
                     </div>
 
                     <div id="success-alert" class="alert alert-success" role="status">
@@ -724,16 +722,38 @@
         // (la moneta separata non serve più: il logo è la palla)
 
         // Posizione: a destra su schermo largo, al centro su telefono
+        const heroLogoEl = document.querySelector('.ball-slot');
+        const isSmall = () => window.innerWidth <= 968;     // smartphone e tablet in verticale: la palla sta nel suo spazio sotto il testo
+        let bs = 1;                                          // scala della palla
         function placeBall() {
-            const narrow = (window.innerWidth / window.innerHeight) < 1;
-            const x = narrow ? 2.5 : 15, y = narrow ? 1.5 : 2;   // un po' più in alto e a destra
+            const x = 15, y = 2;
+            bs = 1;
             icosahedron.position.set(x, y, -5);
             nodesGroup.position.set(x, y, -5);
+            hang.scale.y = 1;
             hang.position.set(x, y + BALL_R + 20, -5);
             coin.position.set(x, y, -5);
-            const mob = (window.innerWidth / window.innerHeight) < 1;
-            faceMat.opacity = mob ? 0.4 : 1;
-            tileMat.opacity = mob ? 0.32 : 1; innerMat.opacity = mob ? 0.32 : 1;   // su telefono la palla è più tenue: il testo resta leggibile
+            icosahedron.scale.set(1, 1, 1);
+            faceMat.opacity = 1; tileMat.opacity = 1; innerMat.opacity = 1;   // colori pieni su tutti gli schermi
+        }
+        // su schermi piccoli la palla segue il suo spazio nella pagina (scorre con essa, mai dietro al testo)
+        const _ray = new THREE.Raycaster();
+        function followHeroSpace() {
+            const r = heroLogoEl.getBoundingClientRect();
+            if (r.width === 0) return;
+            camera.updateMatrixWorld();
+            const vis = 2 * (camera.position.z + 5) * Math.tan(camera.fov * Math.PI / 360);   // altezza visibile a z=-5
+            const pxPerUnit = window.innerHeight / vis;
+            const want = Math.min(r.width, r.height) * 0.46 / pxPerUnit;                    // raggio desiderato in unità
+            bs = Math.max(0.5, Math.min(1.4, want / BALL_R));
+            _ray.setFromCamera(new THREE.Vector2(((r.left + r.width / 2) / window.innerWidth) * 2 - 1, -(((r.top + r.height / 2) / window.innerHeight) * 2 - 1)), camera);
+            const o = _ray.ray.origin, d = _ray.ray.direction, t = (-5 - o.z) / d.z;
+            const x = o.x + d.x * t, y = o.y + d.y * t;
+            icosahedron.scale.set(bs, bs, bs);
+            icosahedron.position.set(x, y, -5);
+            nodesGroup.position.set(x, y, -5);
+            hang.scale.y = 0.07;                                  // filo corto: non attraversa il testo
+            hang.position.set(x, y + BALL_R * bs + 20 * 0.07, -5);
         }
         placeBall();
 
@@ -747,6 +767,7 @@
 
         // ===== Clic sulla palla: si ferma e mostra bene il logo aziendale =====
         let stopped = false, coinK = 0;
+        let swingA = 0, swingW = 0, hovering = false;   // dondolo: angolo e velocità angolare
         const backing = new THREE.Mesh(new THREE.CircleGeometry(COIN_R + 0.35, 64),
             new THREE.MeshBasicMaterial({ color: 0x121B58, transparent: true, opacity: 0 }));
         backing.position.z = COIN_T / 2 - 0.02;
@@ -756,16 +777,19 @@
         function overBall(e) {
             ndc.set(e.clientX / window.innerWidth * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
             ray.setFromCamera(ndc, camera);
-            return ray.ray.intersectSphere(new THREE.Sphere(icosahedron.position.clone(), BALL_R), new THREE.Vector3()) !== null;
+            return ray.ray.intersectSphere(new THREE.Sphere(icosahedron.position.clone(), BALL_R * bs), new THREE.Vector3()) !== null;
         }
         const SKIP = 'a,button,input,textarea,select,label,.service-card,.contact-box,nav,header,footer';
         window.addEventListener('click', (e) => {
             if (e.target.closest && e.target.closest(SKIP)) return;
-            if (overBall(e)) stopped = !stopped;
+            if (overBall(e)) { stopped = !stopped; swingW += 0.6; }
         });
         window.addEventListener('mousemove', (e) => {
             const t = e.target;
-            document.body.style.cursor = (!(t.closest && t.closest(SKIP)) && overBall(e)) ? 'pointer' : '';
+            const on = !(t.closest && t.closest(SKIP)) && overBall(e);
+            document.body.style.cursor = on ? 'pointer' : '';
+            if (on && !hovering) swingW += (e.clientX < window.innerWidth * 0.5 || swingW > 0 ? 1 : -1) * 0.6;   // spinta all'ingresso
+            hovering = on;
         });
 
         function animate() {
@@ -784,17 +808,31 @@
             // logo in primo piano, nitido, davanti alla palla
             coin.visible = coinK > 0.01;
             if (coin.visible) {
-                const cz = icosahedron.position.z + BALL_R + 0.6;
+                const cz = icosahedron.position.z + BALL_R * bs + 0.6;
                 const persp = (camera.position.z - cz) / (camera.position.z - icosahedron.position.z);   // compensa la prospettiva: logo centrato sulla palla
                 coin.position.set(icosahedron.position.x * persp, icosahedron.position.y * persp, cz);
                 coin.rotation.set(0, 0, 0);
-                const sc = 0.55 + 0.45 * coinK; coin.scale.set(sc, sc, sc);
+                const sc = (0.55 + 0.45 * coinK) * bs; coin.scale.set(sc, sc, sc);
                 faceMat.opacity = coinK; backing.material.opacity = 0.9 * coinK;
             }
             const mx = stopped ? 0 : mouseX, my = stopped ? 0 : mouseY;
             camera.position.x += (mx * 4 - camera.position.x) * 0.05;
             camera.position.y += (-my * 4 - camera.position.y) * 0.05;
             camera.lookAt(scene.position);
+            if (isSmall()) followHeroSpace(); else placeBall();
+            // pendolo pesante: la palla oscilla attorno al punto di sospensione, lenta e poi si smorza
+            const dt = 1 / 60;
+            swingW += (-9 * swingA - 0.55 * swingW) * dt;                 // molla + attrito leggero
+            if (hovering && Math.abs(swingW) < 0.75) swingW += Math.sign(swingW || 1) * 0.015;   // finché il mouse è sopra continua a spingere
+            swingA += swingW * dt;
+            const hl = 40 * hang.scale.y;
+            const px = hang.position.x, py = hang.position.y + hl / 2;        // punto di sospensione (cima del filo)
+            const cs = Math.cos(swingA), sn = Math.sin(swingA);
+            [icosahedron, hang, nodesGroup].forEach((o) => {
+                const dx = o.position.x - px, dy = o.position.y - py;
+                o.position.x = px + dx * cs - dy * sn; o.position.y = py + dx * sn + dy * cs;
+            });
+            hang.rotation.z = swingA;
             renderer.render(scene, camera);
         }
         animate();
