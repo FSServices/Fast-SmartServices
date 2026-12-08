@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fast&Smart Services | Consulenze informatiche e formazione</title>
-    <meta name="description" content="Fast&Smart Services: consulenze informatiche, formazione online, corsi PES/PAV/PEI (CEI 11-27), corsi sulla sicurezza sul lavoro (D.Lgs. 81/08), intelligenza artificiale (metodo ROCO+F), ripetizioni e metodo di studio.">
+    <meta name="description" content="Fast&Smart Services (Porto Mantovano): consulenze informatiche, formazione online, corsi PES/PAV/PEI (CEI 11-27) e sicurezza sul lavoro (D.Lgs. 81/08), sviluppo di app su misura, intelligenza artificiale consapevole con il metodo ROCO+F, lezioni di matematica ed elettrotecnica.">
+    <meta name="theme-color" content="#06041a">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306041a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%2300F0FF'%3EF%26S%3C/text%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23FF007A' stroke-width='3'/%3E%3C/svg%3E">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Fast&Smart Services","url":"https://fsservices.github.io/Fast-SmartServices/","image":"https://fsservices.github.io/Fast-SmartServices/logo.png","founder":{"@type":"Person","name":"Federica Capaldini"},"address":{"@type":"PostalAddress","addressLocality":"Porto Mantovano","addressRegion":"MN","addressCountry":"IT"},"sameAs":["https://www.instagram.com/fast_smart_services/","https://www.linkedin.com/in/federicacapaldini"],"description":"Consulenze informatiche, formazione online, corsi PES/PAV/PEI e sicurezza sul lavoro, sviluppo di app su misura, lezioni private."}</script>
     <meta property="og:type" content="website">
     <meta property="og:title" content="Fast&amp;Smart Services | Consulenze informatiche e formazione">
     <meta property="og:description" content="Consulenze informatiche, formazione online, corsi PES/PAV/PEI, sicurezza sul lavoro, ripetizioni e metodo di studio.">
@@ -148,6 +151,64 @@
         .service-card:hover::after { inset: 5px; opacity: 1; }
         .contact-box { position: relative; }
         @media (prefers-reduced-motion: reduce) { body::before { animation: none; display: none; } }
+
+
+        /* ===== Ottimizzazioni: menu mobile, barra di avanzamento, passi, pulsante fisso ===== */
+        .skip-link { position: absolute; left: -999px; top: 8px; z-index: 10000; background: #fff; color: #06041a; padding: 8px 14px; border-radius: 8px; font-weight: 700; }
+        .skip-link:focus { left: 8px; }
+        #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 10001; background: linear-gradient(90deg, var(--neon-magenta), var(--neon-cyan)); box-shadow: 0 0 10px var(--neon-cyan); pointer-events: none; }
+        .menu-btn { display: none; }
+        .steps { display: grid; grid-template-columns: 1fr; gap: 1.4rem; margin-top: 1rem; }
+        @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+        .step { position: relative; background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 16px; padding: 2rem 1.6rem; backdrop-filter: blur(12px); }
+        .step-n { font-family: 'Press Start 2P', monospace; font-size: 1.5rem; color: var(--neon-cyan); text-shadow: 0 0 12px rgba(0,216,255,0.8); margin-bottom: 1rem; }
+        .step h3 { font-size: 1.25rem; margin-bottom: 0.6rem; letter-spacing: 0.5px; }
+        .step p { color: var(--text-muted); font-size: 1rem; }
+        .about-strip { margin-top: 1.6rem; text-align: center; padding: 1.6rem 1.4rem; border: 1px dashed rgba(0,216,255,0.55); border-radius: 16px; color: #e6ecff; background: rgba(6,4,26,0.55); }
+        .about-strip strong { color: var(--neon-cyan); }
+        .fab { position: fixed; left: 50%; bottom: 18px; z-index: 900; transform: translate(-50%, 140%); transition: transform .35s, box-shadow .25s, background .25s, color .25s; display: none; background: rgba(6,4,26,0.92); }
+        .fab.show { transform: translate(-50%, 0); }
+        .fab.show:hover { transform: translate(-50%, 0) scale(1.1); }
+        @media (max-width: 968px) {
+            .fab { display: inline-flex; }
+            .menu-btn { display: inline-flex; margin-left: auto; }
+            .nav-links { margin-left: 0; }
+            .nav-links.open { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(6,4,26,0.97); border-bottom: 1px solid var(--neon-magenta); padding: 0.6rem 0; }
+            .nav-links.open li { list-style: none; text-align: center; }
+            .nav-links.open a { display: block; padding: 0.9rem 1rem; color: #fff; }
+        }
+
+
+        /* ===== Menu verticale a sinistra ===== */
+        @media (min-width: 969px) {
+            header { position: static !important; height: 0; padding: 0 !important; border: 0 !important; background: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+            .nav-inner { display: block; }
+            .nav-links { position: fixed; left: 16px; top: 50%; transform: translateY(-50%); z-index: 950; flex-direction: column; gap: 14px; margin: 0; }
+            .nav-links li { list-style: none; }
+            .nav-links a {
+                display: block; text-align: center; min-width: 108px; padding: 10px 18px; border-radius: 50px;
+                background: rgba(6, 4, 26, 0.75); border: 1px solid var(--neon-magenta); color: var(--neon-cyan);
+                font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+                box-shadow: 0 0 12px rgba(255, 0, 122, 0.3); transition: transform .25s, box-shadow .25s, background .25s, color .25s;
+            }
+            .nav-links a:hover { background: rgba(255, 0, 122, 0.45); color: #fff; transform: scale(1.1); box-shadow: 0 0 16px rgba(255,0,122,0.9), 0 0 36px rgba(0,216,255,0.7); text-shadow: none; }
+            .content-wrapper { padding-left: 150px; }
+        }
+        @media (max-width: 968px) {
+            header { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }   /* altrimenti il pannello fisso resta chiuso dentro la barra */
+            .menu-btn { margin-left: 0; margin-right: auto; }
+            .nav-links, .nav-links.open {
+                display: flex; position: fixed; top: 0; bottom: 0; left: 0; right: auto; width: min(72vw, 270px);
+                flex-direction: column; gap: 0; margin: 0; padding: 5.5rem 0 1rem; z-index: 1200;
+                background: rgba(6, 4, 26, 0.98); border-right: 1px solid var(--neon-magenta); border-bottom: 0;
+                box-shadow: 0 0 40px rgba(255, 0, 122, 0.35);
+                transform: translateX(-105%); visibility: hidden; transition: transform .3s ease, visibility .3s;
+            }
+            .nav-links.open { transform: translateX(0); visibility: visible; }
+            .nav-links li { list-style: none; text-align: left; }
+            .nav-links a { display: block; padding: 1rem 1.6rem; color: #fff; border-bottom: 1px solid rgba(255,0,122,0.2); font-size: 1rem; }
+            .menu-btn { position: relative; z-index: 1300; }
+        }
 
         /* Hero */
         .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 6rem; }
@@ -302,6 +363,8 @@
 </head>
 <body>
 
+    <a class="skip-link" href="#servizi">Vai ai servizi</a>
+    <div id="progress" aria-hidden="true"></div>
     <div id="webgl-container"></div>
     <div class="bg-overlay"></div>
 
@@ -309,8 +372,8 @@
         <!-- Header -->
         <header>
             <div class="container nav-inner">
-                <!-- logo in alto rimosso -->
-                <ul class="nav-links">
+                <button class="btn-cta menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+                <ul class="nav-links" id="nav-links">
                     <li><a href="#home">Home</a></li>
                     <li><a href="#servizi">Servizi</a></li>
                     <li><a href="#contatti">Contatti</a></li>
@@ -479,6 +542,22 @@
         </section>
 
 
+
+        <!-- Come lavoriamo -->
+        <section id="come" class="services-section" style="padding-top: 1rem;">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div class="section-subtitle">Come lavoriamo</div>
+                </div>
+                <div class="steps">
+                    <div class="step reveal"><div class="step-n">01</div><h3>Ci scrivi</h3><p>Raccontaci cosa ti serve: un corso, una consulenza, un'app su misura o una lezione.</p></div>
+                    <div class="step reveal"><div class="step-n">02</div><h3>Ne parliamo</h3><p>Ti rispondiamo e definiamo insieme obiettivi, tempi e modalità.</p></div>
+                    <div class="step reveal"><div class="step-n">03</div><h3>Si parte</h3><p>Il servizio viene svolto con le modalità concordate, con un riferimento diretto per tutto il percorso.</p></div>
+                </div>
+                <div class="about-strip reveal"><strong>Federica Capaldini</strong> &mdash; ingegnere elettrico e docente, con oltre 20 anni di esperienza nell'industria: competenza tecnica e didattica nello stesso professionista.</div>
+            </div>
+        </section>
+
         <!-- Contatti -->
         <section id="contatti" class="contact-section">
             <div class="container">
@@ -539,6 +618,7 @@
         </section>
 
 
+        <a class="btn-cta fab" href="#contatti">Contattaci</a>
         <footer>
             <div class="container">
                 <div class="social">
@@ -928,6 +1008,42 @@
                 }
             }
             setTimeout(tick, 900);
+        })();
+    </script>
+    <script>
+        // Ottimizzazioni: barra di avanzamento, menu mobile, pulsante fisso, effetto inclinazione sulle card
+        (function () {
+            const bar = document.getElementById('progress');
+            const fab = document.querySelector('.fab');
+            const contatti = document.getElementById('contatti');
+            const hero = document.getElementById('home');
+            function onScroll() {
+                const h = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+                if (fab) {
+                    const past = window.scrollY > (hero ? hero.offsetHeight * 0.6 : 400);
+                    const r = contatti ? contatti.getBoundingClientRect() : null;
+                    const atForm = r && r.top < window.innerHeight * 0.7;
+                    fab.classList.toggle('show', past && !atForm);
+                }
+            }
+            window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+            const mb = document.querySelector('.menu-btn'), nav = document.getElementById('nav-links');
+            if (mb && nav) {
+                document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !nav.contains(e.target) && !mb.contains(e.target)) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); } });
+                mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+                nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); }));
+            }
+            if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelectorAll('.service-card, .step').forEach((c) => {
+                    c.addEventListener('mousemove', (e) => {
+                        const r = c.getBoundingClientRect();
+                        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+                        c.style.transform = 'perspective(800px) rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg) translateY(-8px)';
+                    });
+                    c.addEventListener('mouseleave', () => { c.style.transform = ''; });
+                });
+            }
         })();
     </script>
 </body>
