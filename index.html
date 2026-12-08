@@ -3,412 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fast&Smart Services | Consulenze informatiche e formazione</title>
-    <meta name="description" content="Fast&Smart Services (Porto Mantovano): consulenze informatiche, formazione online, corsi PES/PAV/PEI (CEI 11-27) e sicurezza sul lavoro (D.Lgs. 81/08), sviluppo di app su misura, intelligenza artificiale consapevole con il metodo ROCO+F, lezioni di matematica ed elettrotecnica.">
+    <title>Fast&amp;Smart Services | Consulenze informatiche e formazione</title>
+    <meta name="description" content="Fast&amp;Smart Services (Porto Mantovano): consulenze informatiche, formazione online, corsi PES/PAV/PEI (CEI 11-27) e sicurezza sul lavoro (D.Lgs. 81/08), sviluppo di app su misura, lezioni di matematica ed elettrotecnica.">
     <meta name="theme-color" content="#06041a">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306041a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%2300F0FF'%3EF%26S%3C/text%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23FF007A' stroke-width='3'/%3E%3C/svg%3E">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Fast&Smart Services","url":"https://fsservices.github.io/Fast-SmartServices/","image":"https://fsservices.github.io/Fast-SmartServices/logo.png","address":{"@type":"PostalAddress","addressLocality":"Porto Mantovano","addressRegion":"MN","addressCountry":"IT"},"sameAs":["https://www.instagram.com/fast_smart_services/","https://www.linkedin.com/in/federicacapaldini"],"description":"Consulenze informatiche, formazione online, corsi PES/PAV/PEI e sicurezza sul lavoro, sviluppo di app su misura, lezioni private."}</script>
     <meta property="og:type" content="website">
     <meta property="og:title" content="Fast&amp;Smart Services | Consulenze informatiche e formazione">
-    <meta property="og:description" content="Consulenze informatiche, formazione online, corsi PES/PAV/PEI, sicurezza sul lavoro, ripetizioni e metodo di studio.">
+    <meta property="og:description" content="Fast&amp;Smart Services (Porto Mantovano): consulenze informatiche, formazione online, corsi PES/PAV/PEI (CEI 11-27) e sicurezza sul lavoro (D.Lgs. 81/08), sviluppo di app su misura, lezioni di matematica ed elettrotecnica.">
     <meta property="og:url" content="https://fsservices.github.io/Fast-SmartServices/">
     <meta property="og:image" content="https://fsservices.github.io/Fast-SmartServices/logo.png">
     <meta name="twitter:card" content="summary">
-    <!-- Google Fonts: Montserrat & Rajdhani -->
+    <link rel="canonical" href="https://fsservices.github.io/Fast-SmartServices/">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Fast&Smart Services","url":"https://fsservices.github.io/Fast-SmartServices/","image":"https://fsservices.github.io/Fast-SmartServices/logo.png","address":{"@type":"PostalAddress","addressLocality":"Porto Mantovano","addressRegion":"MN","addressCountry":"IT"},"sameAs":["https://www.instagram.com/fast_smart_services/","https://www.linkedin.com/in/federicacapaldini"],"description":"Consulenze informatiche, formazione online, corsi PES/PAV/PEI e sicurezza sul lavoro, sviluppo di app su misura, lezioni private."}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-    <!-- Three.js CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <style>
-        :root {
-            --bg-dark: #06041a;
-            --bg-card: rgba(36, 58, 178, 0.88);
-            --neon-cyan: #00F0FF;
-            --neon-magenta: #FF007A;
-            --celeste: #00C8FF;
-            --electric-blue: #3B82F6;
-            --text-main: #FFFFFF;
-            --text-muted: #C7D2FE;
-            --border-glow: rgba(255, 0, 122, 0.3);
-            --font-main: 'Montserrat', sans-serif;
-            --font-tech: 'Rajdhani', sans-serif;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: var(--font-main);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        #webgl-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
-
-        /* ===== tocchi anni '80 ===== */
-        .section-title, .section-subtitle { font-family: 'Press Start 2P', 'Courier New', monospace; }
-        .section-title { font-size: clamp(1.05rem, 3.6vw, 1.9rem); line-height: 1.6; font-weight: 400; letter-spacing: 0; }
-        .section-subtitle { font-size: 0.75rem; line-height: 1.6; }
-        .hero-lane { margin-top: 1.5rem; }
-        .bg-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            /* sfondo arcade: griglia da labirinto blu + puntini gialli come nei videogiochi */
-            background-image:
-                radial-gradient(circle at 50% 0%, rgba(0, 200, 255, 0.20) 0%, transparent 55%),
-                radial-gradient(circle, rgba(255, 224, 102, 0.40) 2px, transparent 2.6px),
-                linear-gradient(rgba(120, 90, 255, 0.20) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(120, 90, 255, 0.20) 1px, transparent 1px);
-            background-size: 100% 100%, 56px 56px, 56px 56px, 56px 56px;
-            background-position: 0 0, 28px 28px, 0 0, 0 0;
-            z-index: 1; pointer-events: none;
-        }
-
-        .content-wrapper { position: relative; z-index: 2; }
-        .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
-
-        /* Header */
-        header {
-            position: fixed; top: 0; width: 100%; z-index: 100;
-            background: rgba(6, 4, 26, 0.92);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255, 0, 122, 0.2);
-            padding: 0.8rem 0;
-        }
-        .nav-links { margin-left: auto; }
-        .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-
-        .logo {
-            display: flex; align-items: center; gap: 12px;
-            font-family: var(--font-tech); font-size: 1.7rem; font-weight: 700;
-            text-decoration: none; color: var(--text-main); letter-spacing: 1px;
-        }
-        .logo img { height: 50px; width: auto; border-radius: 50%; display: block; box-shadow: 0 0 14px rgba(0,240,255,0.35); }
-        .logo-fallback { display: none; align-items: center; gap: 12px; }
-        .logo-badge {
-            background: linear-gradient(135deg, var(--neon-magenta), var(--neon-cyan));
-            color: #FFFFFF; padding: 4px 10px; border-radius: 6px; font-weight: 800; font-size: 1.1rem;
-            box-shadow: 0 0 15px rgba(255, 0, 122, 0.5);
-        }
-
-        .nav-links { display: flex; gap: 2.2rem; list-style: none; }
-        .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.98rem; transition: all 0.3s ease; }
-        .nav-links a:hover { color: var(--neon-cyan); text-shadow: 0 0 10px rgba(0, 240, 255, 0.8); }
-
-        /* tutti i pulsanti hanno lo stesso stile della scritta "Consulenza e formazione" */
-        .btn-cta, .social a {
-            display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-            background: rgba(255, 0, 122, 0.15); border: 1px solid var(--neon-magenta); color: var(--neon-cyan);
-            padding: 10px 24px; border-radius: 50px; font-family: var(--font-main);
-            font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; text-decoration: none;
-            box-shadow: 0 0 15px rgba(255, 0, 122, 0.3);
-            transition: transform 0.25s, box-shadow 0.25s, background 0.25s, color 0.25s;
-        }
-        .btn-cta:hover, .btn-cta:focus-visible, .social a:hover, .social a:focus-visible {
-            background: rgba(255, 0, 122, 0.45); color: #fff; transform: scale(1.14);
-            box-shadow: 0 0 18px rgba(255, 0, 122, 0.9), 0 0 42px rgba(0, 216, 255, 0.7);
-        }
-        .btn-cta:disabled { opacity: 0.6; cursor: wait; transform: none; box-shadow: none; }
-        #submit-btn { display: block; margin: 0.5rem auto 0; }
-
-        .type-box { position: relative; }
-        .type-ghost { visibility: hidden; }
-        .type-live { position: absolute; left: 0; top: 0; right: 0; }
-        .type-cursor { display: inline-block; width: 0.55em; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: var(--neon-cyan, #00d8ff); animation: curblink 1s steps(1) infinite; }
-        @keyframes curblink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
-
-        /* ===== Tocco retro-futuristico ===== */
-        /* righe da vecchio monitor CRT, leggerissime */
-        body::after {
-            content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
-            background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 3px, rgba(0,0,0,0.07) 3px, rgba(0,0,0,0.07) 4px);
-        }
-        /* riga di scansione luminosa che scende lentamente */
-        body::before {
-            content: ''; position: fixed; left: 0; right: 0; top: -12vh; height: 12vh; z-index: 9998; pointer-events: none;
-            background: linear-gradient(to bottom, rgba(0,216,255,0), rgba(0,216,255,0.07), rgba(0,216,255,0));
-            animation: scanSweep 9s linear infinite;
-        }
-        @keyframes scanSweep { to { transform: translateY(124vh); } }
-        /* scritte al neon */
-        .section-title, .section-subtitle { text-shadow: 0 0 8px rgba(0,216,255,0.55), 0 0 22px rgba(255,0,122,0.35); }
-        .hero-title { text-shadow: 0 0 22px rgba(0,216,255,0.28); }
-        .hero-desc { text-shadow: 0 0 6px rgba(0,216,255,0.35); }
-        .nav-links a:hover { text-shadow: 0 0 10px rgba(0,240,255,0.9); }
-        /* angoli da schermo di controllo (HUD) sulle card e sul modulo */
-        .service-card::after, .contact-box::after {
-            content: ''; position: absolute; inset: 8px; pointer-events: none; border-radius: 10px;
-            background:
-              linear-gradient(var(--neon-cyan), var(--neon-cyan)) top left / 16px 2px no-repeat,
-              linear-gradient(var(--neon-cyan), var(--neon-cyan)) top left / 2px 16px no-repeat,
-              linear-gradient(var(--neon-magenta), var(--neon-magenta)) bottom right / 16px 2px no-repeat,
-              linear-gradient(var(--neon-magenta), var(--neon-magenta)) bottom right / 2px 16px no-repeat;
-            opacity: 0.8; transition: opacity .3s, inset .3s;
-        }
-        .service-card:hover::after { inset: 5px; opacity: 1; }
-        .contact-box { position: relative; }
-        @media (prefers-reduced-motion: reduce) { body::before { animation: none; display: none; } }
-
-
-        /* ===== Ottimizzazioni: menu mobile, barra di avanzamento, passi, pulsante fisso ===== */
-        .skip-link { position: absolute; left: -999px; top: 8px; z-index: 10000; background: #fff; color: #06041a; padding: 8px 14px; border-radius: 8px; font-weight: 700; }
-        .skip-link:focus { left: 8px; }
-        #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 10001; background: linear-gradient(90deg, var(--neon-magenta), var(--neon-cyan)); box-shadow: 0 0 10px var(--neon-cyan); pointer-events: none; }
-        .menu-btn { display: none; }
-        .steps { display: grid; grid-template-columns: 1fr; gap: 1.4rem; margin-top: 1rem; }
-        @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, 1fr); } }
-        .step { position: relative; background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 16px; padding: 2rem 1.6rem; backdrop-filter: blur(12px); }
-        .step-n { font-family: 'Press Start 2P', monospace; font-size: 1.5rem; color: var(--neon-cyan); text-shadow: 0 0 12px rgba(0,216,255,0.8); margin-bottom: 1rem; }
-        .step h3 { font-size: 1.25rem; margin-bottom: 0.6rem; letter-spacing: 0.5px; }
-        .step p { color: var(--text-muted); font-size: 1rem; }
-        .about-strip { margin-top: 1.6rem; text-align: center; padding: 1.6rem 1.4rem; border: 1px dashed rgba(0,216,255,0.55); border-radius: 16px; color: #e6ecff; background: rgba(6,4,26,0.55); }
-        .about-strip strong { color: var(--neon-cyan); }
-        .fab { position: fixed; left: 50%; bottom: 18px; z-index: 900; transform: translate(-50%, 140%); transition: transform .35s, box-shadow .25s, background .25s, color .25s; display: none; background: rgba(6,4,26,0.92); }
-        .fab.show { transform: translate(-50%, 0); }
-        .fab.show:hover { transform: translate(-50%, 0) scale(1.1); }
-        @media (max-width: 968px) {
-            .fab { display: inline-flex; }
-            .menu-btn { display: inline-flex; margin-left: auto; }
-            .nav-links { margin-left: 0; }
-            .nav-links.open { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(6,4,26,0.97); border-bottom: 1px solid var(--neon-magenta); padding: 0.6rem 0; }
-            .nav-links.open li { list-style: none; text-align: center; }
-            .nav-links.open a { display: block; padding: 0.9rem 1rem; color: #fff; }
-        }
-
-
-        /* ===== Menu verticale a sinistra ===== */
-        @media (min-width: 969px) {
-            header { position: static !important; height: 0; padding: 0 !important; border: 0 !important; background: none !important; backdrop-filter: none !important; box-shadow: none !important; }
-            .nav-inner { display: block; }
-            .nav-links { position: fixed; left: 16px; top: 50%; transform: translateY(-50%); z-index: 950; flex-direction: column; gap: 14px; margin: 0; }
-            .nav-links li { list-style: none; }
-            .nav-links a {
-                display: block; text-align: center; min-width: 108px; padding: 10px 18px; border-radius: 50px;
-                background: rgba(6, 4, 26, 0.75); border: 1px solid var(--neon-magenta); color: var(--neon-cyan);
-                font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
-                box-shadow: 0 0 12px rgba(255, 0, 122, 0.3); transition: transform .25s, box-shadow .25s, background .25s, color .25s;
-            }
-            .nav-links a:hover { background: rgba(255, 0, 122, 0.45); color: #fff; transform: scale(1.1); box-shadow: 0 0 16px rgba(255,0,122,0.9), 0 0 36px rgba(0,216,255,0.7); text-shadow: none; }
-            .content-wrapper { padding-left: 150px; }
-        }
-        @media (max-width: 968px) {
-            header { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }   /* altrimenti il pannello fisso resta chiuso dentro la barra */
-            .menu-btn { margin-left: 0; margin-right: auto; }
-            .nav-links, .nav-links.open {
-                display: flex; position: fixed; top: 0; bottom: 0; left: 0; right: auto; width: min(72vw, 270px);
-                flex-direction: column; gap: 0; margin: 0; padding: 5.5rem 0 1rem; z-index: 1200;
-                background: rgba(6, 4, 26, 0.98); border-right: 1px solid var(--neon-magenta); border-bottom: 0;
-                box-shadow: 0 0 40px rgba(255, 0, 122, 0.35);
-                transform: translateX(-105%); visibility: hidden; transition: transform .3s ease, visibility .3s;
-            }
-            .nav-links.open { transform: translateX(0); visibility: visible; }
-            .nav-links li { list-style: none; text-align: left; }
-            .nav-links a { display: block; padding: 1rem 1.6rem; color: #fff; border-bottom: 1px solid rgba(255,0,122,0.2); font-size: 1rem; }
-            .menu-btn { position: relative; z-index: 1300; }
-        }
-
-
-        /* ===== Riprogetto: più ordine ===== */
-        body::before { display: none !important; }                       /* niente riga di scansione */
-        body::after { background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 3px, rgba(0,0,0,0.035) 3px, rgba(0,0,0,0.035) 4px); }
-        .term { max-width: 640px; border: 1px solid rgba(0,216,255,0.55); border-radius: 12px; background: rgba(6,4,26,0.78); box-shadow: 0 0 24px rgba(0,216,255,0.18); margin-bottom: 1.6rem; overflow: hidden; text-align: left; }
-        .term-bar { display: flex; align-items: center; gap: 7px; padding: 9px 14px; background: rgba(0,216,255,0.10); border-bottom: 1px solid rgba(0,216,255,0.35); }
-        .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--neon-magenta); display: block; }
-        .term-bar i:nth-child(2) { background: #FFE066; } .term-bar i:nth-child(3) { background: var(--neon-cyan); }
-        .term-bar span { margin-left: 8px; font-family: 'Press Start 2P', monospace; font-size: 0.55rem; color: var(--text-muted); }
-        .term .hero-desc { margin: 0; padding: 1.2rem 1.3rem 1.3rem; max-width: none; }
-        .term .type-live { left: 1.3rem; right: 1.3rem; top: 1.2rem; }
-        .badges { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 1.4rem 0 0.6rem; }
-        .badges li { padding: 5px 12px; border: 1px solid rgba(0,216,255,0.5); border-radius: 50px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.6px; color: var(--text-muted); background: rgba(0,216,255,0.07); }
-        .filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: -1.6rem 0 2.2rem; }
-        .filters .btn-cta.f-on { background: rgba(255,0,122,0.55); color: #fff; }
-        .service-card.hide { display: none; }
-        .services-grid.filtered        @media (max-width: 968px) { .term, .badges { margin-left: auto; margin-right: auto; } .badges { justify-content: center; } }
-
-
-        /* ===== Tasti allineati a sinistra ===== */
-        .hero-actions, .filters, .social { justify-content: flex-start !important; }
-        #submit-btn { margin: 0.5rem 0 0 !important; }
-        .fab { left: 16px; transform: translate(0, 140%); }
-        .fab.show, .fab.show:hover { transform: translate(0, 0); }
-        .fab.show:hover { transform: scale(1.1); transform-origin: left center; }
-        footer .container { text-align: left; }
-        @media (max-width: 968px) { .hero-grid { text-align: left !important; } .hero-actions, .badges { justify-content: flex-start !important; } .term, .badges { margin-left: 0 !important; margin-right: auto; } .hero-desc { margin-left: 0 !important; } }
-
-        /* Hero */
-        .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 6rem; }
-        .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: center; }
-
-        .hero-tag {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: rgba(255, 0, 122, 0.15); border: 1px solid var(--neon-magenta);
-            color: var(--neon-cyan); padding: 6px 16px; border-radius: 50px;
-            font-size: 0.85rem; font-weight: 700; margin-bottom: 1.5rem;
-            text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 0 15px rgba(255, 0, 122, 0.3);
-        }
-        .hero-title { font-size: 3.8rem; font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; color: #FFFFFF; }
-        .hero-title .magenta-text { background: linear-gradient(to right, var(--neon-magenta), var(--celeste)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero-title .cyan-text { background: linear-gradient(to right, var(--neon-cyan), #00A3FF); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero-desc { font-family: 'Press Start 2P', 'Courier New', monospace; font-size: 0.7rem; line-height: 2.1; color: #dfe6ff; margin-bottom: 2.5rem; max-width: 620px; }
-        @media (max-width: 600px) { .hero-desc { font-size: 0.56rem; line-height: 2.2; } }
-        .hero-actions { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.05); color: var(--text-main);
-            border: 1px solid var(--neon-cyan); padding: 0.75rem 1.8rem; border-radius: 8px;
-            font-weight: 600; text-decoration: none; transition: all 0.3s ease;
-            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
-        }
-        .btn-secondary:hover { background: rgba(0, 240, 255, 0.15); color: var(--neon-cyan); box-shadow: 0 0 20px rgba(0, 240, 255, 0.5); }
-
-        .ball-slot { display: none; }
-        .hero-logo { display: flex; justify-content: center; min-height: 380px; }
-        .hero-logo img { display: none !important; } /* il logo ora gira in 3D nello sfondo */
-        .hero-logo img {
-            width: 100%; max-width: 380px; border-radius: 50%;
-            box-shadow: 0 0 40px rgba(0, 240, 255, 0.35), 0 0 80px rgba(255, 0, 122, 0.25);
-            animation: floaty 6s ease-in-out infinite;
-        }
-        @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-
-        /* Section titles */
-        .section-header { text-align: center; margin-bottom: 4rem; }
-        .section-subtitle {
-            color: var(--neon-magenta); font-family: var(--font-tech); font-size: 1.2rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem;
-            text-shadow: 0 0 10px rgba(255, 0, 122, 0.5);
-        }
-        .section-title { font-size: 2.8rem; font-weight: 800; }
-
-        /* Servizi */
-        .services-section { padding: 8rem 0; }
-        .services-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem 2rem; }
-        .services-grid        .d-only { display: none !important; }
-        @media (min-width: 1000px) { .services-grid { grid-template-columns: repeat(3, 1fr); } .d-only { display: block !important; } .m-only { display: none !important; } }
-        .service-card {
-            background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 16px;
-            padding: 2.5rem 2rem; backdrop-filter: blur(12px);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden;
-        }
-        .service-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
-            background: linear-gradient(90deg, var(--neon-magenta), var(--neon-cyan));
-            opacity: 0; transition: opacity 0.3s ease;
-        }
-        .service-card:hover { transform: translateY(-10px); border-color: var(--neon-cyan); box-shadow: 0 10px 30px rgba(0, 240, 255, 0.25); }
-        .service-card:hover::before { opacity: 1; }
-        .card-icon {
-            width: 60px; height: 60px; background: rgba(255, 0, 122, 0.15); border: 1px solid var(--neon-magenta);
-            border-radius: 12px; display: flex; align-items: center; justify-content: center;
-            font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--neon-cyan); box-shadow: 0 0 15px rgba(255, 0, 122, 0.3);
-        }
-        .service-card h3 { font-size: 1.5rem; margin-bottom: 1rem; font-family: var(--font-tech); letter-spacing: 0.5px; }
-        .service-card p { color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem; }
-        .service-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-        .tag {
-            background: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.3);
-            padding: 4px 10px; border-radius: 4px; font-size: 0.82rem; color: var(--neon-cyan);
-            font-family: var(--font-tech); font-weight: 600;
-        }
-
-        /* Perché noi */
-        .stats-section {
-            padding: 4rem 0; background: rgba(255, 0, 122, 0.05);
-            border-top: 1px solid rgba(255, 0, 122, 0.2); border-bottom: 1px solid rgba(0, 240, 255, 0.2);
-            margin: 4rem 0;
-        }
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center; }
-        .stat-number {
-            font-family: var(--font-tech); font-size: 3.5rem; font-weight: 700;
-            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
-            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-            line-height: 1; margin-bottom: 0.5rem;
-        }
-        .stat-label { color: var(--text-muted); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; }
-
-        /* Contatti */
-        .contact-section { padding: 8rem 0; }
-        .contact-box {
-            background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 24px;
-            padding: 4rem; backdrop-filter: blur(16px); max-width: 800px; margin: 0 auto;
-            box-shadow: 0 0 40px rgba(255, 0, 122, 0.15);
-        }
-        .alert { display: none; padding: 1rem 1.2rem; border-radius: 8px; margin-bottom: 2rem; text-align: center; font-weight: 600; }
-        .alert.show { display: block; }
-        .alert-success { background: rgba(0, 240, 255, 0.15); border: 1px solid var(--neon-cyan); color: var(--neon-cyan); }
-        .alert-error { background: rgba(255, 0, 122, 0.15); border: 1px solid var(--neon-magenta); color: #FFD1E6; }
-        .alert-error a { color: var(--neon-cyan); }
-
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
-        .form-grid > * { min-width: 0; }
-        .form-group { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
-        .form-group.full { grid-column: span 2; }
-        label { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
-        input, select, textarea {
-            background: rgba(6, 4, 26, 0.55); border: 1px solid rgba(0, 216, 255, 0.45);
-            padding: 1rem; border-radius: 8px; color: var(--text-main);
-            font-family: var(--font-main); font-size: 1rem; transition: all 0.3s ease;
-            width: 100%; max-width: 100%;
-        }
-        select option { background: #06041a; color: #fff; }
-        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--neon-cyan); box-shadow: 0 0 15px rgba(0, 240, 255, 0.4); }
-        .honey { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
-        .privacy-note { margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); text-align: center; }
-
-        .social { display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap; margin-bottom:1.2rem; }
-        .course-list { margin: 0 0 1.5rem 1.1rem; padding: 0; color: var(--text-muted); font-size: 0.95rem; line-height: 1.55; }
-        .course-list li { margin-bottom: 0.3rem; }
-        .course-note { font-size: 0.85rem; color: var(--text-muted); border-left: 2px solid var(--neon-cyan); padding-left: 0.7rem; margin: 0 0 1.2rem; }
-        footer { border-top: 1px solid rgba(255, 0, 122, 0.2); padding: 3rem 0; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
-
-        /* Reveal */
-        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-
-        @media (max-width: 968px) {
-            .hero-grid { grid-template-columns: 1fr; text-align: center; }
-            .hero-title { font-size: 2.8rem; }
-            .hero-actions { justify-content: center; }
-            .hero-desc { margin-left: auto; margin-right: auto; }
-            .hero-logo { display: none; }
-            .ball-slot { display: block; height: 300px; margin: 1.6rem 0 0.6rem; }
-            .hero { padding-bottom: 1rem; min-height: 0; padding-top: 5rem; }
-            .form-grid { grid-template-columns: 1fr; }
-            .form-group.full { grid-column: span 1; }
-            .nav-links { display: none; }
-            .contact-box { padding: 2rem; }
-            .section-title { font-size: clamp(1rem, 4.6vw, 1.5rem); }
-            .logo { font-size: 1.3rem; }
-        }
-        @media (max-width: 480px) {
-            .nav-inner .btn-cta { padding: 0.6rem 1rem; font-size: 0.95rem; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
 
-    <a class="skip-link" href="#servizi">Vai ai servizi</a>
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
     <div id="progress" aria-hidden="true"></div>
     <div id="webgl-container"></div>
     <div class="bg-overlay"></div>
 
     <div class="content-wrapper">
-        <!-- Header -->
         <header>
             <div class="container nav-inner">
                 <button class="btn-cta menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+                <a class="btn-cta back-btn js-back" href="index.html">&larr; Indietro</a>
                 <ul class="nav-links" id="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#servizi">Servizi</a></li>
-                    <li><a href="#contatti">Contatti</a></li>
+                    <li><a class="js-back" href="index.html">&larr; Indietro</a></li>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="servizi.html">Servizi</a></li>
+                    <li><a href="contatti.html">Contatti</a></li>
                 </ul>
             </div>
         </header>
 
-        <!-- Hero -->
-        <section id="home" class="hero">
+        <span id="contenuto"></span>
+<section id="home" class="hero">
             <div class="container">
                 <div class="hero-grid">
                     <div>
@@ -425,219 +60,6 @@
                 </div>
             </div>
         </section>
-
-        <!-- Servizi -->
-        <section id="servizi" class="services-section">
-            <div class="container">
-                <div class="section-header reveal">
-                    <div class="section-subtitle">Servizi</div>
-                </div>
-                <div class="filters" role="tablist" aria-label="Filtra i servizi">
-                    <button class="btn-cta f-on" data-f="all" type="button">Tutti</button>
-                    <button class="btn-cta" data-f="sicurezza" type="button">Sicurezza</button>
-                    <button class="btn-cta" data-f="informatica" type="button">Informatica e AI</button>
-                    <button class="btn-cta" data-f="studio" type="button">Studio</button>
-                </div>
-                <div class="services-grid">
-
-                    <div class="service-card reveal" data-cat="sicurezza">
-                        <div class="card-icon">⚡</div>
-                        <h3>Sicurezza Elettrica PES / PAV / PEI</h3>
-                        <p>Formazione sul rischio elettrico per il personale che lavora su impianti elettrici, secondo la norma CEI 11-27 e il D.Lgs. 81/08 (artt. 80-83).</p>
-                        <ul class="course-list">
-                            <li>Corso base PES / PAV: conoscenze teoriche e procedure di lavoro</li>
-                            <li>Idoneità ai lavori sotto tensione (PEI)</li>
-                            <li>Lavori in prossimità e fuori tensione</li>
-                            <li>Aggiornamento periodico sulle nuove edizioni della norma</li>
-                        </ul>
-                        <p class="course-note">Docenza con riferimento ai criteri di qualificazione del formatore per la sicurezza (Decreto Interministeriale 6 marzo 2013).</p>
-                        <div class="service-tags">
-                            <span class="tag">CEI 11-27</span>
-                            <span class="tag">PES / PAV / PEI</span>
-                            <span class="tag">D.Lgs. 81/08</span>
-                        </div>
-                    </div>
-
-
-
-                    <div class="service-card reveal" data-cat="informatica">
-                        <div class="card-icon">💻</div>
-                        <h3>Consulenze Informatiche</h3>
-                        <p>Consulenza informatica per aziende e professionisti: analisi dei sistemi in uso, organizzazione dei processi digitali e supporto tecnico.</p>
-                        <div class="service-tags">
-                            <span class="tag">Sistemi IT</span>
-                            <span class="tag">Processi digitali</span>
-                            <span class="tag">Supporto tecnico</span>
-                        </div>
-                    </div>
-
-
-
-                    <div class="service-card reveal" data-cat="informatica">
-                        <div class="card-icon">💾</div>
-                        <h3>Formazione Online</h3>
-                        <p>Corsi online sulle competenze digitali, rivolti a lavoratori e professionisti.</p>
-                        <div class="service-tags">
-                            <span class="tag">E-learning</span>
-                            <span class="tag">Competenze digitali</span>
-                        </div>
-                    </div>
-
-
-
-                    <div class="service-card reveal" data-cat="sicurezza">
-                        <div class="card-icon">🛡️</div>
-                        <h3>Sicurezza sul Lavoro (D.Lgs. 81/08)</h3>
-                        <p>Corsi e consulenza sulla salute e sicurezza nei luoghi di lavoro, nell'area dei rischi tecnici.</p>
-                        <ul class="course-list">
-                            <li>Formazione specifica sul rischio elettrico</li>
-                            <li>Formazione per lavoratori, preposti e dirigenti</li>
-                            <li>Corsi aziendali su misura, in aula o presso l'azienda</li>
-                        </ul>
-                        <p class="course-note">Docenza con riferimento ai criteri di qualificazione del formatore (Decreto Interministeriale 6 marzo 2013).</p>
-                        <div class="service-tags">
-                            <span class="tag">Formazione lavoratori</span>
-                            <span class="tag">Preposti</span>
-                            <span class="tag">Dirigenti</span>
-                        </div>
-                    </div>
-
-
-
-                    <div class="service-card reveal" data-cat="studio">
-                        <div class="card-icon">📐</div>
-                        <h3>Ripetizioni</h3>
-                        <p>Lezioni individuali per studenti, in presenza o online, su matematica, elettrotecnica, elettronica e informatica.</p>
-                        <div class="service-tags">
-                            <span class="tag">Matematica</span>
-                            <span class="tag">Elettrotecnica</span>
-                            <span class="tag">Elettronica</span>
-                            <span class="tag">Informatica</span>
-                        </div>
-                    </div>
-
-
-
-                    <div class="service-card reveal" data-cat="studio">
-                        <div class="card-icon">📚</div>
-                        <h3>Metodo di studio</h3>
-                        <p>Lezioni per imparare a organizzare lo studio: come pianificare il tempo, leggere e riassumere un testo, preparare verifiche e interrogazioni.</p>
-                        <div class="service-tags">
-                            <span class="tag">Organizzazione</span>
-                            <span class="tag">Riassunti e mappe</span>
-                            <span class="tag">Preparazione verifiche</span>
-                        </div>
-                    </div>
-
-
-
-                    <div class="service-card reveal" data-cat="informatica">
-                        <div class="card-icon">🤖</div>
-                        <h3>Intelligenza Artificiale consapevole: metodo ROCO+F&trade;</h3>
-                        <p>Formazione sull'uso dell'intelligenza artificiale con il metodo didattico ROCO+F&trade;: imparare a dare all'IA un ruolo, un obiettivo, un contesto e un risultato atteso, e a verificare e migliorare le risposte con il feedback. Per scuole, studenti, docenti, genitori e aziende.</p>
-                        <div class="service-tags">
-                            <span class="tag">Role</span>
-                            <span class="tag">Objective</span>
-                            <span class="tag">Context</span>
-                            <span class="tag">Output</span>
-                            <span class="tag">Feedback</span>
-                        </div>
-                    </div>
-
-
-                    <div class="service-card reveal" data-cat="informatica">
-                        <div class="card-icon">📱</div>
-                        <h3>Sviluppo di app su misura</h3>
-                        <p>Progettazione e sviluppo di app e sistemi software su misura per aziende. Un esempio è il sistema di monitoraggio e allerta Humidex: controlla ogni giorno i dati meteo della zona, calcola l'indice di caldo e invia in automatico le segnalazioni via email, a supporto della valutazione del microclima secondo il D.Lgs. 81/08.</p>
-                        <div class="service-tags">
-                            <span class="tag">App su misura</span>
-                            <span class="tag">Allerte automatiche</span>
-                            <span class="tag">Monitoraggio Humidex</span>
-                        </div>
-                    </div>
-
-
-                </div>
-            </div>
-        </section>
-
-
-
-        <!-- Come lavoriamo -->
-        <section id="come" class="services-section" style="padding-top: 1rem;">
-            <div class="container">
-                <div class="section-header reveal">
-                    <div class="section-subtitle">Come lavoriamo</div>
-                </div>
-                <div class="steps">
-                    <div class="step reveal"><div class="step-n">01</div><h3>Ci scrivi</h3><p>Raccontaci cosa ti serve: un corso, una consulenza, un'app su misura o una lezione.</p></div>
-                    <div class="step reveal"><div class="step-n">02</div><h3>Ne parliamo</h3><p>Ti rispondiamo e definiamo insieme obiettivi, tempi e modalità.</p></div>
-                    <div class="step reveal"><div class="step-n">03</div><h3>Si parte</h3><p>Il servizio viene svolto con le modalità concordate, con un riferimento diretto per tutto il percorso.</p></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contatti -->
-        <section id="contatti" class="contact-section">
-            <div class="container">
-                <div class="contact-box reveal">
-                    <div class="section-header" style="margin-bottom: 2rem;">
-                        <div class="section-subtitle">Contatti</div>
-                    </div>
-
-                    <div id="success-alert" class="alert alert-success" role="status">
-                        ✓ Richiesta inviata con successo! Ti ricontatteremo a breve.
-                    </div>
-
-                    <!-- Il form invia la richiesta via email tramite Web3Forms (nessun server PHP necessario) -->
-                    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
-                        <input type="hidden" name="access_key" value="334bff09-dbb4-45f4-942f-86a277f56483">
-                        <input type="hidden" name="redirect" value="https://fsservices.github.io/Fast-SmartServices/?status=success#contatti">
-                        <input type="hidden" name="subject" value="Nuova richiesta dal sito - Fast&Smart Services">
-                        <input type="hidden" name="from_name" value="Sito Fast&Smart Services">
-                        <input type="checkbox" name="botcheck" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label for="name">Nome e Cognome / Azienda</label>
-                                <input type="text" id="name" name="Nome" required placeholder="Es. Mario Rossi S.r.l.">
-                            </div>
-                            <div class="form-group">
-                                <label for="email">Email di Contatto</label>
-                                <input type="email" id="email" name="email" required placeholder="nome@azienda.it">
-                            </div>
-                            <div class="form-group">
-                                <label for="phone">Telefono (facoltativo)</label>
-                                <input type="tel" id="phone" name="Telefono" placeholder="+39 333 1234567">
-                            </div>
-                            <div class="form-group">
-                                <label for="service">Servizio di Interesse</label>
-                                <select id="service" name="Servizio">
-                                    <option value="Formazione PES / PAV / PEI (CEI 11-27)">Formazione PES / PAV / PEI (CEI 11-27)</option>
-                                    <option value="Consulenze Informatiche">Consulenze Informatiche</option>
-                                    <option value="Formazione Online">Formazione Online</option>
-                                    <option value="Sicurezza sul Lavoro D.Lgs. 81/08">Sicurezza sul Lavoro D.Lgs. 81/08</option>
-                                    <option value="Ripetizioni">Ripetizioni (matematica, elettrotecnica, elettronica, informatica)</option>
-                                    <option value="Metodo di studio">Lezioni di metodo di studio</option>
-                                    <option value="Intelligenza Artificiale (ROCO+F)">Intelligenza Artificiale (metodo ROCO+F)</option>
-                                    <option value="Sviluppo app su misura">Sviluppo app su misura</option>
-                                    <option value="Altro / Consulenza generale">Altro / Consulenza generale</option>
-                                </select>
-                            </div>
-                            <div class="form-group full">
-                                <label for="message">Messaggio / Richiesta</label>
-                                <textarea id="message" name="Messaggio" rows="4" required placeholder="Scrivi qui la tua richiesta"></textarea>
-                            </div>
-                        </div>
-                        <button type="submit" id="submit-btn" class="btn-cta">Invia Richiesta</button>
-                        <p class="privacy-note">I dati inseriti vengono usati solo per rispondere alla tua richiesta.</p>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-
-        <a class="btn-cta fab" href="#contatti">Contattaci</a>
         <footer>
             <div class="container">
                 <div class="social">
@@ -649,55 +71,8 @@
         </footer>
     </div>
 
+    <script src="site.js?v=1"></script>
     <script>
-        // ===== Invio form via email (Web3Forms, compatibile con GitHub Pages) =====
-        // Dopo l'invio Web3Forms riporta qui con ?status=success: mostra la conferma
-        const form = document.getElementById('contact-form');
-        const btn = document.getElementById('submit-btn');
-        if (window.location.search.includes('status=success')) {
-            document.getElementById('success-alert').classList.add('show');
-        }
-        const btnText = btn.textContent;
-        function resetBtn() { btn.disabled = false; if (window.TW) window.TW.release(btn); else btn.textContent = btnText; }
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            btn.disabled = true;
-            if (window.TW) window.TW.hold(btn, 'Invio in corso...'); else btn.textContent = 'Invio in corso...';
-            const alertBox = document.getElementById('success-alert');
-            try {
-                const data = Object.fromEntries(new FormData(form));
-                const r = await fetch('https://api.web3forms.com/submit', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify(data)
-                });
-                const j = await r.json();
-                if (j.success) {
-                    form.reset();
-                    alertBox.classList.add('show');
-                    alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                } else {
-                    alert('Invio non riuscito: ' + (j.message || 'riprova tra poco.'));
-                }
-            } catch (err) {
-                alert('Invio non riuscito. Controlla la connessione e riprova.');
-            }
-            resetBtn();
-        });
-        // Tornando indietro con il browser il pulsante non deve restare bloccato
-        window.addEventListener('pageshow', resetBtn);
-
-        // ===== Comparsa elementi allo scroll =====
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach((en, i) => {
-                if (en.isIntersecting) {
-                    setTimeout(() => en.target.classList.add('visible'), i * 90);
-                    io.unobserve(en.target);
-                }
-            });
-        }, { threshold: 0.12 });
-        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
         // ===== Sfondo 3D: palla da discoteca =====
         const container = document.getElementById('webgl-container');
         const scene = new THREE.Scene();
@@ -865,7 +240,7 @@
 
         // ===== Pallina di Natale argentata con il logo =====
         tiles.visible = false;                                          // niente più specchietti da discoteca
-        icosahedron.children.forEach((c) => { if (c !== tiles) c.visible = false; });
+        const innerMesh = icosahedron.children.find((c) => c !== tiles); innerMesh.visible = false;
         scene.add(new THREE.AmbientLight(0xffffff, 0.45));
         const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(-12, 16, 24); scene.add(sun);
         const fill = new THREE.PointLight(0x9fe8ff, 0.5, 80); fill.position.set(30, -5, 10); scene.add(fill);
@@ -888,7 +263,7 @@
             const gold = new THREE.MeshPhongMaterial({ color: 0xaeb5be, shininess: 240, specular: 0xffffff });
             const cap = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.35, 1.5, 24), gold); cap.position.y = BALL_R + 0.55;
             const loop = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.14, 12, 32), gold); loop.position.y = BALL_R + 1.7;
-            icosahedron.add(ball, cap, loop);
+            icosahedron.add(ball, cap, loop); icosahedron.userData.ball = ball;
             hang.material.color.set(0xc9d0d8);
             // cornice argentata attorno al logo
             const ring = new THREE.Mesh(new THREE.TorusGeometry(COIN_R + 0.2, 0.2, 14, 72), gold); ring.position.z = COIN_T / 2;
@@ -908,6 +283,7 @@
         }
 
         // ===== Clic sulla palla: si ferma e mostra bene il logo aziendale =====
+        let swapT = 1, swapDone = true;
         let disco = true, coinK = 0;   // disco=true: si legge "Buone Feste" sulla palla che gira; con il clic compare il logo
         let swingA = 0, swingW = 0, hovering = false;   // dondolo: angolo e velocità angolare
         const backing = new THREE.Mesh(new THREE.CircleGeometry(COIN_R + 0.35, 64),
@@ -925,7 +301,7 @@
         const SKIP = 'a,button,input,textarea,select,label,.service-card,.contact-box,nav,header,footer';
         window.addEventListener('click', (e) => {
             if (e.target.closest && e.target.closest(SKIP)) return;
-            if (overBall(e)) { disco = !disco; swingW += 0.1; }
+            if (overBall(e)) { disco = !disco; swingW += 0.1; swapT = 0; swapDone = false; }
         });
         window.addEventListener('mousemove', (e) => {
             const t = e.target;
@@ -947,7 +323,15 @@
             const TAU = Math.PI * 2;
             icosahedron.rotation.y += 0.0035 * (1 - coinK);   // quando compare il logo la palla si ferma   // gira solo sul filo, come una vera palla da discoteca
             if (icosahedron.userData.bow) icosahedron.userData.bow.rotation.y = -icosahedron.rotation.y;   // il fiocco resta sempre di fronte
-            coinK += ((disco ? 0 : 1) - coinK) * 0.08;
+            // la pallina si trasforma: Buone Feste <-> palla a specchi con il logo
+            if (swapT < 1) {
+                swapT = Math.min(1, swapT + 0.045);
+                if (swapT >= 0.5 && !swapDone) {
+                    swapDone = true; const mirror = !disco;
+                    tiles.visible = mirror; innerMesh.visible = mirror; icosahedron.userData.ball.visible = !mirror;
+                }
+            }
+            if (!disco) sparkle(performance.now() / 1000);
             updateSnow(performance.now() / 1000);
             // logo in primo piano, nitido, davanti alla palla
             coin.visible = coinK > 0.01;
@@ -964,6 +348,7 @@
             camera.position.y += (-my * 0.2 - camera.position.y) * 0.05;
             camera.lookAt(scene.position);
             if (isSmall()) followHeroSpace(); else placeBall();
+            icosahedron.scale.multiplyScalar(1 + 0.16 * Math.sin(Math.PI * swapT));   // piccolo "pop" durante la trasformazione
             // pendolo pesante: la palla oscilla attorno al punto di sospensione, lenta e poi si smorza
             const dt = 1 / 60;
             swingW += (-9 * swingA - 0.55 * swingW) * dt;                 // molla + attrito leggero
@@ -987,9 +372,8 @@
             renderer.setSize(window.innerWidth, window.innerHeight);
             placeBall();
         });
-
     </script>
-        <script>
+    <script>
         // Scritta d'apertura "digitata" al computer, con cursore lampeggiante
         (function () {
             const p = document.querySelector('.hero-desc'); if (!p) return;
@@ -1017,56 +401,6 @@
                 }
             }
             setTimeout(tick, 900);
-        })();
-    </script>
-    <script>
-        // Ottimizzazioni: barra di avanzamento, menu mobile, pulsante fisso, effetto inclinazione sulle card
-        (function () {
-            const bar = document.getElementById('progress');
-            const fab = document.querySelector('.fab');
-            const contatti = document.getElementById('contatti');
-            const hero = document.getElementById('home');
-            function onScroll() {
-                const h = document.documentElement.scrollHeight - window.innerHeight;
-                bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
-                if (fab) {
-                    const past = window.scrollY > (hero ? hero.offsetHeight * 0.6 : 400);
-                    const r = contatti ? contatti.getBoundingClientRect() : null;
-                    const atForm = r && r.top < window.innerHeight * 0.7;
-                    fab.classList.toggle('show', past && !atForm);
-                }
-            }
-            window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-            const mb = document.querySelector('.menu-btn'), nav = document.getElementById('nav-links');
-            if (mb && nav) {
-                document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !nav.contains(e.target) && !mb.contains(e.target)) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); } });
-                mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
-                nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); }));
-            }
-            if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelectorAll('.service-card, .step').forEach((c) => {
-                    c.addEventListener('mousemove', (e) => {
-                        const r = c.getBoundingClientRect();
-                        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-                        c.style.transform = 'perspective(800px) rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg) translateY(-8px)';
-                    });
-                    c.addEventListener('mouseleave', () => { c.style.transform = ''; });
-                });
-            }
-        })();
-    </script>
-    <script>
-        // Filtri dei servizi
-        (function () {
-            const btns = document.querySelectorAll('.filters [data-f]');
-            const cards = document.querySelectorAll('.service-card');
-            const grid = document.querySelector('.services-grid');
-            btns.forEach((b) => b.addEventListener('click', () => {
-                const f = b.dataset.f;
-                btns.forEach((x) => x.classList.toggle('f-on', x === b));
-                cards.forEach((c) => c.classList.toggle('hide', f !== 'all' && c.dataset.cat !== f));
-                grid.classList.toggle('filtered', f !== 'all');
-            }));
         })();
     </script>
 </body>

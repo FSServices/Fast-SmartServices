@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contatti | Fast&amp;Smart Services</title>
+    <meta name="description" content="Scrivi a Fast&amp;Smart Services: richiedi informazioni su corsi, consulenze, app su misura e lezioni.">
+    <meta name="theme-color" content="#06041a">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306041a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%2300F0FF'%3EF%26S%3C/text%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23FF007A' stroke-width='3'/%3E%3C/svg%3E">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contatti | Fast&amp;Smart Services">
+    <meta property="og:description" content="Scrivi a Fast&amp;Smart Services: richiedi informazioni su corsi, consulenze, app su misura e lezioni.">
+    <meta property="og:url" content="https://fsservices.github.io/Fast-SmartServices/contatti.html">
+    <meta property="og:image" content="https://fsservices.github.io/Fast-SmartServices/logo.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://fsservices.github.io/Fast-SmartServices/contatti.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+    <div id="progress" aria-hidden="true"></div>
+    <div class="bg-overlay"></div>
+
+    <div class="content-wrapper">
+        <header>
+            <div class="container nav-inner">
+                <button class="btn-cta menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+                <a class="btn-cta back-btn js-back" href="index.html">&larr; Indietro</a>
+                <ul class="nav-links" id="nav-links">
+                    <li><a class="js-back" href="index.html">&larr; Indietro</a></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="servizi.html">Servizi</a></li>
+                    <li><a href="contatti.html" class="active">Contatti</a></li>
+                </ul>
+            </div>
+        </header>
+
+        <span id="contenuto"></span>
+<section id="contatti" class="contact-section first-sec">
+            <div class="container">
+                <div class="contact-box reveal">
+                    <div class="section-header" style="margin-bottom: 2rem;">
+                        <div class="section-subtitle">Contatti</div>
+                    </div>
+
+                    <div id="success-alert" class="alert alert-success" role="status">
+                        ✓ Richiesta inviata con successo! Ti ricontatteremo a breve.
+                    </div>
+
+                    <!-- Il form invia la richiesta via email tramite Web3Forms (nessun server PHP necessario) -->
+                    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                        <input type="hidden" name="access_key" value="334bff09-dbb4-45f4-942f-86a277f56483">
+                        <input type="hidden" name="redirect" value="https://fsservices.github.io/Fast-SmartServices/contatti.html?status=success">
+                        <input type="hidden" name="subject" value="Nuova richiesta dal sito - Fast&Smart Services">
+                        <input type="hidden" name="from_name" value="Sito Fast&Smart Services">
+                        <input type="checkbox" name="botcheck" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name">Nome e Cognome / Azienda</label>
+                                <input type="text" id="name" name="Nome" required placeholder="Es. Mario Rossi S.r.l.">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email di Contatto</label>
+                                <input type="email" id="email" name="email" required placeholder="nome@azienda.it">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Telefono (facoltativo)</label>
+                                <input type="tel" id="phone" name="Telefono" placeholder="+39 333 1234567">
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Servizio di Interesse</label>
+                                <select id="service" name="Servizio">
+                                    <option value="Formazione PES / PAV / PEI (CEI 11-27)">Formazione PES / PAV / PEI (CEI 11-27)</option>
+                                    <option value="Consulenze Informatiche">Consulenze Informatiche</option>
+                                    <option value="Formazione Online">Formazione Online</option>
+                                    <option value="Sicurezza sul Lavoro D.Lgs. 81/08">Sicurezza sul Lavoro D.Lgs. 81/08</option>
+                                    <option value="Ripetizioni">Ripetizioni (matematica, elettrotecnica, elettronica, informatica)</option>
+                                    <option value="Metodo di studio">Lezioni di metodo di studio</option>
+                                    <option value="Intelligenza Artificiale (ROCO+F)">Intelligenza Artificiale (metodo ROCO+F)</option>
+                                    <option value="Sviluppo app su misura">Sviluppo app su misura</option>
+                                    <option value="Altro / Consulenza generale">Altro / Consulenza generale</option>
+                                </select>
+                            </div>
+                            <div class="form-group full">
+                                <label for="message">Messaggio / Richiesta</label>
+                                <textarea id="message" name="Messaggio" rows="4" required placeholder="Scrivi qui la tua richiesta"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" id="submit-btn" class="btn-cta">Invia Richiesta</button>
+                        <p class="privacy-note">I dati inseriti vengono usati solo per rispondere alla tua richiesta.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <footer>
+            <div class="container">
+                <div class="social">
+                    <a href="https://www.instagram.com/fast_smart_services/" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://www.linkedin.com/in/federicacapaldini" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+                <p>&copy; 2026 Fast&amp;Smart Services &mdash; Federica Capaldini. Tutti i diritti riservati.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="site.js?v=1"></script>
+    <script>
+        // ===== Invio form via email (Web3Forms, compatibile con GitHub Pages) =====
+        // Dopo l'invio Web3Forms riporta qui con ?status=success: mostra la conferma
+        const form = document.getElementById('contact-form');
+        const btn = document.getElementById('submit-btn');
+        if (window.location.search.includes('status=success')) {
+            document.getElementById('success-alert').classList.add('show');
+        }
+        const btnText = btn.textContent;
+        function resetBtn() { btn.disabled = false; if (window.TW) window.TW.release(btn); else btn.textContent = btnText; }
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            btn.disabled = true;
+            if (window.TW) window.TW.hold(btn, 'Invio in corso...'); else btn.textContent = 'Invio in corso...';
+            const alertBox = document.getElementById('success-alert');
+            try {
+                const data = Object.fromEntries(new FormData(form));
+                const r = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const j = await r.json();
+                if (j.success) {
+                    form.reset();
+                    alertBox.classList.add('show');
+                    alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    alert('Invio non riuscito: ' + (j.message || 'riprova tra poco.'));
+                }
+            } catch (err) {
+                alert('Invio non riuscito. Controlla la connessione e riprova.');
+            }
+            resetBtn();
+        });
+        // Tornando indietro con il browser il pulsante non deve restare bloccato
+        window.addEventListener('pageshow', resetBtn);
+    </script>
+</body>
+</html>
