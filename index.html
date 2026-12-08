@@ -4,17 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fast&Smart Services | Consulenze informatiche e formazione</title>
-    <meta name="description" content="Fast&Smart Services: consulenze informatiche, formazione online, corsi PES/PAV/PEI (CEI 11-27), corsi sulla sicurezza sul lavoro (D.Lgs. 81/08), ripetizioni e metodo di studio.">
+    <meta name="description" content="Fast&Smart Services: consulenze informatiche, formazione online, corsi PES/PAV/PEI (CEI 11-27), corsi sulla sicurezza sul lavoro (D.Lgs. 81/08), intelligenza artificiale (metodo ROCO+F), ripetizioni e metodo di studio.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Fast&amp;Smart Services | Consulenze informatiche e formazione">
+    <meta property="og:description" content="Consulenze informatiche, formazione online, corsi PES/PAV/PEI, sicurezza sul lavoro, ripetizioni e metodo di studio.">
+    <meta property="og:url" content="https://fsservices.github.io/Fast-SmartServices/">
+    <meta property="og:image" content="https://fsservices.github.io/Fast-SmartServices/logo.png">
+    <meta name="twitter:card" content="summary">
     <!-- Google Fonts: Montserrat & Rajdhani -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
     <!-- Three.js CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         :root {
-            --bg-dark: #0A0915;
-            --bg-card: rgba(22, 16, 48, 0.75);
+            --bg-dark: #121B58;
+            --bg-card: rgba(22, 34, 110, 0.80);
             --neon-cyan: #00F0FF;
             --neon-magenta: #FF007A;
             --celeste: #00C8FF;
@@ -38,10 +44,22 @@
 
         #webgl-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
 
+        /* ===== tocchi anni '80 ===== */
+        .section-title, .section-subtitle { font-family: 'Press Start 2P', 'Courier New', monospace; }
+        .section-title { font-size: clamp(1.05rem, 3.6vw, 1.9rem); line-height: 1.6; font-weight: 400; letter-spacing: 0; }
+        .section-subtitle { font-size: 0.75rem; line-height: 1.6; }
+        .hero-lane { margin-top: 1.5rem; }
+        .pac-lane { display: block; width: 100%; height: 64px; pointer-events: none; }
         .bg-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at 30% 20%, rgba(255, 0, 122, 0.2) 0%, transparent 60%),
-                        radial-gradient(circle at 80% 80%, rgba(0, 240, 255, 0.18) 0%, transparent 50%);
+            /* sfondo arcade: griglia da labirinto blu + puntini gialli come nei videogiochi */
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(0, 200, 255, 0.20) 0%, transparent 55%),
+                radial-gradient(circle, rgba(255, 224, 102, 0.40) 2px, transparent 2.6px),
+                linear-gradient(rgba(70, 120, 255, 0.16) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(70, 120, 255, 0.16) 1px, transparent 1px);
+            background-size: 100% 100%, 56px 56px, 56px 56px, 56px 56px;
+            background-position: 0 0, 28px 28px, 0 0, 0 0;
             z-index: 1; pointer-events: none;
         }
 
@@ -51,7 +69,7 @@
         /* Header */
         header {
             position: fixed; top: 0; width: 100%; z-index: 100;
-            background: rgba(10, 9, 21, 0.88);
+            background: rgba(18, 27, 88, 0.92);
             backdrop-filter: blur(16px);
             border-bottom: 1px solid rgba(255, 0, 122, 0.2);
             padding: 0.8rem 0;
@@ -75,15 +93,59 @@
         .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.98rem; transition: all 0.3s ease; }
         .nav-links a:hover { color: var(--neon-cyan); text-shadow: 0 0 10px rgba(0, 240, 255, 0.8); }
 
+        /* tutti i pulsanti hanno lo stesso stile dei pulsanti social */
         .btn-cta {
-            background: linear-gradient(135deg, var(--neon-magenta), var(--neon-cyan));
-            color: #FFFFFF; padding: 0.75rem 1.8rem; border-radius: 8px; font-weight: 800;
-            text-decoration: none; font-family: var(--font-tech); font-size: 1.1rem; letter-spacing: 1px;
-            text-transform: uppercase; box-shadow: 0 0 25px rgba(255, 0, 122, 0.5);
-            transition: all 0.3s ease; border: none; cursor: pointer; display: inline-block;
+            display: inline-block; cursor: pointer; background: transparent; color: #fff;
+            padding: 0.55rem 1.3rem; border: 1px solid rgba(255, 0, 122, 0.5); border-radius: 999px;
+            font-family: var(--font-main); font-weight: 600; font-size: 0.95rem; letter-spacing: 0; text-transform: none;
+            text-decoration: none; box-shadow: none; transition: transform 0.25s, box-shadow 0.25s, background 0.25s, border-color 0.25s;
         }
-        .btn-cta:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 0 35px rgba(0, 240, 255, 0.8); }
-        .btn-cta:disabled { opacity: 0.6; cursor: wait; transform: none; }
+        .btn-cta:hover, .btn-cta:focus-visible {
+            background: linear-gradient(90deg, #ff007a, #00d8ff); border-color: transparent; color: #fff;
+            transform: scale(1.12);
+            box-shadow: 0 0 14px rgba(255, 0, 122, 0.8), 0 0 34px rgba(0, 216, 255, 0.65);
+        }
+        .btn-cta:disabled { opacity: 0.6; cursor: wait; transform: none; box-shadow: none; }
+        #submit-btn { display: block; margin: 0.5rem auto 0; }
+
+        .type-box { position: relative; }
+        .type-ghost { visibility: hidden; }
+        .type-live { position: absolute; left: 0; top: 0; right: 0; }
+        .type-cursor { display: inline-block; width: 0.55em; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: var(--neon-cyan, #00d8ff); animation: curblink 1s steps(1) infinite; }
+        @keyframes curblink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+
+        /* ===== Tocco retro-futuristico ===== */
+        /* righe da vecchio monitor CRT, leggerissime */
+        body::after {
+            content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+            background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 3px, rgba(0,0,0,0.07) 3px, rgba(0,0,0,0.07) 4px);
+        }
+        /* riga di scansione luminosa che scende lentamente */
+        body::before {
+            content: ''; position: fixed; left: 0; right: 0; top: -12vh; height: 12vh; z-index: 9998; pointer-events: none;
+            background: linear-gradient(to bottom, rgba(0,216,255,0), rgba(0,216,255,0.07), rgba(0,216,255,0));
+            animation: scanSweep 9s linear infinite;
+        }
+        @keyframes scanSweep { to { transform: translateY(124vh); } }
+        /* scritte al neon */
+        .section-title, .section-subtitle { text-shadow: 0 0 8px rgba(0,216,255,0.55), 0 0 22px rgba(255,0,122,0.35); }
+        .hero-title { text-shadow: 0 0 22px rgba(0,216,255,0.28); }
+        .hero-desc { text-shadow: 0 0 6px rgba(0,216,255,0.35); }
+        .nav-links a:hover { text-shadow: 0 0 10px rgba(0,240,255,0.9); }
+        /* angoli da schermo di controllo (HUD) sulle card e sul modulo */
+        .service-card::after, .contact-box::after {
+            content: ''; position: absolute; inset: 8px; pointer-events: none; border-radius: 10px;
+            background:
+              linear-gradient(var(--neon-cyan), var(--neon-cyan)) top left / 16px 2px no-repeat,
+              linear-gradient(var(--neon-cyan), var(--neon-cyan)) top left / 2px 16px no-repeat,
+              linear-gradient(var(--neon-magenta), var(--neon-magenta)) bottom right / 16px 2px no-repeat,
+              linear-gradient(var(--neon-magenta), var(--neon-magenta)) bottom right / 2px 16px no-repeat;
+            opacity: 0.8; transition: opacity .3s, inset .3s;
+        }
+        .service-card:hover::after { inset: 5px; opacity: 1; }
+        .contact-box { position: relative; }
+        @media (prefers-reduced-motion: reduce) { body::before { animation: none; display: none; } }
 
         /* Hero */
         .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 6rem; }
@@ -99,7 +161,8 @@
         .hero-title { font-size: 3.8rem; font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; color: #FFFFFF; }
         .hero-title .magenta-text { background: linear-gradient(to right, var(--neon-magenta), var(--celeste)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         .hero-title .cyan-text { background: linear-gradient(to right, var(--neon-cyan), #00A3FF); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero-desc { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 600px; }
+        .hero-desc { font-family: 'Press Start 2P', 'Courier New', monospace; font-size: 0.7rem; line-height: 2.1; color: #dfe6ff; margin-bottom: 2.5rem; max-width: 620px; }
+        @media (max-width: 600px) { .hero-desc { font-size: 0.56rem; line-height: 2.2; } }
         .hero-actions { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
 
         .btn-secondary {
@@ -110,7 +173,8 @@
         }
         .btn-secondary:hover { background: rgba(0, 240, 255, 0.15); color: var(--neon-cyan); box-shadow: 0 0 20px rgba(0, 240, 255, 0.5); }
 
-        .hero-logo { display: flex; justify-content: center; }
+        .hero-logo { display: flex; justify-content: center; min-height: 380px; }
+        .hero-logo img { display: none !important; } /* il logo ora gira in 3D nello sfondo */
         .hero-logo img {
             width: 100%; max-width: 380px; border-radius: 50%;
             box-shadow: 0 0 40px rgba(0, 240, 255, 0.35), 0 0 80px rgba(255, 0, 122, 0.25);
@@ -129,7 +193,10 @@
 
         /* Servizi */
         .services-section { padding: 8rem 0; }
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .services-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem 2rem; }
+        .services-grid .pac-lane { grid-column: 1 / -1; height: 52px; }
+        .d-only { display: none !important; }
+        @media (min-width: 1000px) { .services-grid { grid-template-columns: repeat(3, 1fr); } .d-only { display: block !important; } .m-only { display: none !important; } }
         .service-card {
             background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 16px;
             padding: 2.5rem 2rem; backdrop-filter: blur(12px);
@@ -190,16 +257,22 @@
         .form-group.full { grid-column: span 2; }
         label { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
         input, select, textarea {
-            background: rgba(10, 9, 21, 0.8); border: 1px solid rgba(255, 0, 122, 0.3);
+            background: rgba(18, 27, 88, 0.8); border: 1px solid rgba(255, 0, 122, 0.3);
             padding: 1rem; border-radius: 8px; color: var(--text-main);
             font-family: var(--font-main); font-size: 1rem; transition: all 0.3s ease;
             width: 100%; max-width: 100%;
         }
-        select option { background: #0A0915; color: #fff; }
+        select option { background: #121B58; color: #fff; }
         input:focus, select:focus, textarea:focus { outline: none; border-color: var(--neon-cyan); box-shadow: 0 0 15px rgba(0, 240, 255, 0.4); }
         .honey { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
         .privacy-note { margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); text-align: center; }
 
+        .social { display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap; margin-bottom:1.2rem; }
+        .social a { color:#fff; text-decoration:none; padding:0.55rem 1.3rem; border:1px solid rgba(255,0,122,0.5); border-radius:999px; font-weight:600; font-size:0.95rem; transition:all .25s; }
+        .social a:hover { background:linear-gradient(90deg,#ff007a,#00d8ff); border-color:transparent; }
+        .course-list { margin: 0 0 1.5rem 1.1rem; padding: 0; color: var(--text-muted); font-size: 0.95rem; line-height: 1.55; }
+        .course-list li { margin-bottom: 0.3rem; }
+        .course-note { font-size: 0.85rem; color: var(--text-muted); border-left: 2px solid var(--neon-cyan); padding-left: 0.7rem; margin: 0 0 1.2rem; }
         footer { border-top: 1px solid rgba(255, 0, 122, 0.2); padding: 3rem 0; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
 
         /* Reveal */
@@ -211,12 +284,12 @@
             .hero-title { font-size: 2.8rem; }
             .hero-actions { justify-content: center; }
             .hero-desc { margin-left: auto; margin-right: auto; }
-            .hero-logo img { max-width: 240px; }
+            .hero-logo { display: none; }
             .form-grid { grid-template-columns: 1fr; }
             .form-group.full { grid-column: span 1; }
             .nav-links { display: none; }
             .contact-box { padding: 2rem; }
-            .section-title { font-size: 2.1rem; }
+            .section-title { font-size: clamp(1rem, 4.6vw, 1.5rem); }
             .logo { font-size: 1.3rem; }
         }
         @media (max-width: 480px) {
@@ -244,7 +317,6 @@
                     <li><a href="#servizi">Servizi</a></li>
                     <li><a href="#contatti">Contatti</a></li>
                 </ul>
-                <a href="#contatti" class="btn-cta">Richiedi Info</a>
             </div>
         </header>
 
@@ -255,11 +327,12 @@
                     <div>
                         <div class="hero-tag">Consulenza e formazione</div>
                         <h1 class="hero-title">Consulenze <span class="cyan-text">informatiche</span> e <span class="magenta-text">formazione</span></h1>
-                        <p class="hero-desc">Fast&amp;Smart Services offre consulenze informatiche, formazione online, corsi PES/PAV/PEI secondo la norma CEI 11-27, corsi sulla sicurezza sul lavoro (D.Lgs. 81/08), ripetizioni e lezioni di metodo di studio.</p>
+                        <p class="hero-desc">Fast&amp;Smart Services offre consulenze informatiche, formazione online, corsi secondo il decreto interministeriale del 6 marzo 2013 (corsi PES/PAV/PEI secondo la norma CEI 11-27 e corsi sulla sicurezza sul lavoro (D.Lgs. 81/08)), corsi di metodo di studio per studenti e lezioni private in matematica, elettrotecnica ed elettronica.</p>
                         <div class="hero-actions">
                             <a href="#contatti" class="btn-cta">Contattaci</a>
-                            <a href="#servizi" class="btn-secondary">Servizi</a>
+                            <a href="#servizi" class="btn-cta">Servizi</a>
                         </div>
+                        <canvas class="pac-lane hero-lane" aria-hidden="true"></canvas>
                     </div>
                     <div class="hero-logo">
                         <img src="logo.png" alt="Logo Fast&Smart Services" onerror="this.parentElement.style.display='none'">
@@ -273,20 +346,29 @@
             <div class="container">
                 <div class="section-header reveal">
                     <div class="section-subtitle">Servizi</div>
-                    <h2 class="section-title">Cosa offriamo</h2>
                 </div>
                 <div class="services-grid">
 
                     <div class="service-card reveal">
                         <div class="card-icon">⚡</div>
                         <h3>Sicurezza Elettrica PES / PAV / PEI</h3>
-                        <p>Corsi di formazione sul rischio elettrico secondo la norma CEI 11-27 e il D.Lgs. 81/08, per il personale che lavora su impianti elettrici.</p>
+                        <p>Formazione sul rischio elettrico per il personale che lavora su impianti elettrici, secondo la norma CEI 11-27 e il D.Lgs. 81/08 (artt. 80-83).</p>
+                        <ul class="course-list">
+                            <li>Corso base PES / PAV: conoscenze teoriche e procedure di lavoro</li>
+                            <li>Idoneità ai lavori sotto tensione (PEI)</li>
+                            <li>Lavori in prossimità e fuori tensione</li>
+                            <li>Aggiornamento periodico sulle nuove edizioni della norma</li>
+                        </ul>
+                        <p class="course-note">Docenza con riferimento ai criteri di qualificazione del formatore per la sicurezza (Decreto Interministeriale 6 marzo 2013).</p>
                         <div class="service-tags">
                             <span class="tag">CEI 11-27</span>
                             <span class="tag">PES / PAV / PEI</span>
                             <span class="tag">D.Lgs. 81/08</span>
                         </div>
                     </div>
+
+                    <canvas class="pac-lane m-only" aria-hidden="true"></canvas>
+
 
                     <div class="service-card reveal">
                         <div class="card-icon">💻</div>
@@ -299,8 +381,11 @@
                         </div>
                     </div>
 
+                    <canvas class="pac-lane m-only" aria-hidden="true"></canvas>
+
+
                     <div class="service-card reveal">
-                        <div class="card-icon">🎓</div>
+                        <div class="card-icon">💾</div>
                         <h3>Formazione Online</h3>
                         <p>Corsi online sulle competenze digitali, rivolti a lavoratori e professionisti.</p>
                         <div class="service-tags">
@@ -309,16 +394,29 @@
                         </div>
                     </div>
 
+                    <canvas class="pac-lane d-only" aria-hidden="true"></canvas>
+<canvas class="pac-lane m-only" aria-hidden="true"></canvas>
+
+
                     <div class="service-card reveal">
                         <div class="card-icon">🛡️</div>
                         <h3>Sicurezza sul Lavoro (D.Lgs. 81/08)</h3>
-                        <p>Corsi e consulenza sulla salute e sicurezza nei luoghi di lavoro, per lavoratori, preposti e dirigenti.</p>
+                        <p>Corsi e consulenza sulla salute e sicurezza nei luoghi di lavoro, nell'area dei rischi tecnici.</p>
+                        <ul class="course-list">
+                            <li>Formazione specifica sul rischio elettrico</li>
+                            <li>Formazione per lavoratori, preposti e dirigenti</li>
+                            <li>Corsi aziendali su misura, in aula o presso l'azienda</li>
+                        </ul>
+                        <p class="course-note">Docenza con riferimento ai criteri di qualificazione del formatore (Decreto Interministeriale 6 marzo 2013).</p>
                         <div class="service-tags">
                             <span class="tag">Formazione lavoratori</span>
                             <span class="tag">Preposti</span>
                             <span class="tag">Dirigenti</span>
                         </div>
                     </div>
+
+                    <canvas class="pac-lane m-only" aria-hidden="true"></canvas>
+
 
                     <div class="service-card reveal">
                         <div class="card-icon">📐</div>
@@ -332,6 +430,9 @@
                         </div>
                     </div>
 
+                    <canvas class="pac-lane m-only" aria-hidden="true"></canvas>
+
+
                     <div class="service-card reveal">
                         <div class="card-icon">📚</div>
                         <h3>Metodo di studio</h3>
@@ -343,9 +444,41 @@
                         </div>
                     </div>
 
+                    <canvas class="pac-lane d-only" aria-hidden="true"></canvas>
+<canvas class="pac-lane m-only" aria-hidden="true"></canvas>
+
+
+                    <div class="service-card reveal">
+                        <div class="card-icon">🤖</div>
+                        <h3>Intelligenza Artificiale consapevole: metodo ROCO+F&trade;</h3>
+                        <p>Formazione sull'uso dell'intelligenza artificiale con il metodo didattico ROCO+F&trade;: imparare a dare all'IA un ruolo, un obiettivo, un contesto e un risultato atteso, e a verificare e migliorare le risposte con il feedback. Per scuole, studenti, docenti, genitori e aziende.</p>
+                        <div class="service-tags">
+                            <span class="tag">Role</span>
+                            <span class="tag">Objective</span>
+                            <span class="tag">Context</span>
+                            <span class="tag">Output</span>
+                            <span class="tag">Feedback</span>
+                        </div>
+                    </div>
+
+                    <canvas class="pac-lane m-only" aria-hidden="true"></canvas>
+
+                    <div class="service-card reveal">
+                        <div class="card-icon">📱</div>
+                        <h3>Sviluppo di app su misura</h3>
+                        <p>Progettazione e sviluppo di app e sistemi software su misura per aziende. Un esempio è il sistema di monitoraggio e allerta Humidex: controlla ogni giorno i dati meteo della zona, calcola l'indice di caldo e invia in automatico le segnalazioni via email, a supporto della valutazione del microclima secondo il D.Lgs. 81/08.</p>
+                        <div class="service-tags">
+                            <span class="tag">App su misura</span>
+                            <span class="tag">Allerte automatiche</span>
+                            <span class="tag">Monitoraggio Humidex</span>
+                        </div>
+                    </div>
+
+
                 </div>
             </div>
         </section>
+
 
         <!-- Contatti -->
         <section id="contatti" class="contact-section">
@@ -353,7 +486,7 @@
                 <div class="contact-box reveal">
                     <div class="section-header" style="margin-bottom: 2rem;">
                         <div class="section-subtitle">Contatti</div>
-                        <h2 class="section-title">Richiedi informazioni</h2>
+                        <h2 class="section-title">Scrivici</h2>
                     </div>
 
                     <div id="success-alert" class="alert alert-success" role="status">
@@ -390,6 +523,8 @@
                                     <option value="Sicurezza sul Lavoro D.Lgs. 81/08">Sicurezza sul Lavoro D.Lgs. 81/08</option>
                                     <option value="Ripetizioni">Ripetizioni (matematica, elettrotecnica, elettronica, informatica)</option>
                                     <option value="Metodo di studio">Lezioni di metodo di studio</option>
+                                    <option value="Intelligenza Artificiale (ROCO+F)">Intelligenza Artificiale (metodo ROCO+F)</option>
+                                    <option value="Sviluppo app su misura">Sviluppo app su misura</option>
                                     <option value="Altro / Consulenza generale">Altro / Consulenza generale</option>
                                 </select>
                             </div>
@@ -398,15 +533,20 @@
                                 <textarea id="message" name="Messaggio" rows="4" required placeholder="Scrivi qui la tua richiesta"></textarea>
                             </div>
                         </div>
-                        <button type="submit" id="submit-btn" class="btn-cta" style="width: 100%;">Invia Richiesta</button>
+                        <button type="submit" id="submit-btn" class="btn-cta">Invia Richiesta</button>
                         <p class="privacy-note">I dati inseriti vengono usati solo per rispondere alla tua richiesta.</p>
                     </form>
                 </div>
             </div>
         </section>
 
+
         <footer>
             <div class="container">
+                <div class="social">
+                    <a href="https://www.instagram.com/fast_smart_services/" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://www.linkedin.com/in/federicacapaldini" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
                 <p>&copy; 2026 Fast&amp;Smart Services &mdash; Federica Capaldini. Tutti i diritti riservati.</p>
             </div>
         </footer>
@@ -421,11 +561,11 @@
             document.getElementById('success-alert').classList.add('show');
         }
         const btnText = btn.textContent;
-        function resetBtn() { btn.disabled = false; btn.textContent = btnText; }
+        function resetBtn() { btn.disabled = false; if (window.TW) window.TW.release(btn); else btn.textContent = btnText; }
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             btn.disabled = true;
-            btn.textContent = 'Invio in corso...';
+            if (window.TW) window.TW.hold(btn, 'Invio in corso...'); else btn.textContent = 'Invio in corso...';
             const alertBox = document.getElementById('success-alert');
             try {
                 const data = Object.fromEntries(new FormData(form));
@@ -461,7 +601,7 @@
         }, { threshold: 0.12 });
         document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-        // ===== Sfondo 3D: icosaedro tecnologico + particelle =====
+        // ===== Sfondo 3D: palla da discoteca =====
         const container = document.getElementById('webgl-container');
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -472,35 +612,132 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         container.appendChild(renderer.domElement);
 
-        const geometry = new THREE.IcosahedronGeometry(9, 1);
-        const material = new THREE.MeshBasicMaterial({ color: 0xFF007A, wireframe: true, transparent: true, opacity: 0.35 });
-        const icosahedron = new THREE.Mesh(geometry, material);
-        icosahedron.position.set(12, 0, -5);
-        scene.add(icosahedron);
-
-        const nodesGroup = new THREE.Group();
-        const sphereGeo = new THREE.SphereGeometry(0.3, 8, 8);
-        const sphereMat = new THREE.MeshBasicMaterial({ color: 0x00F0FF });
-        for (let i = 0; i < geometry.attributes.position.count; i++) {
-            const sphere = new THREE.Mesh(sphereGeo, sphereMat);
-            sphere.position.set(
-                geometry.attributes.position.getX(i),
-                geometry.attributes.position.getY(i),
-                geometry.attributes.position.getZ(i)
-            );
-            nodesGroup.add(sphere);
+        // ===== Palla da discoteca anni '80 che E' il logo: solo piastrelle a specchio piatte =====
+        const BALL_R = 6.2;
+        const TEX = 1024;
+        const ballCanvas = document.createElement('canvas'); ballCanvas.width = ballCanvas.height = TEX;
+        const ballTex = new THREE.CanvasTexture(ballCanvas);
+        function drawBall(img) {
+            const g = ballCanvas.getContext('2d');
+            const bg = g.createLinearGradient(0, 0, TEX, TEX);
+            bg.addColorStop(0, '#dfe6ff'); bg.addColorStop(1, '#9fb0e8');
+            g.fillStyle = bg; g.fillRect(0, 0, TEX, TEX);
+            if (img) g.drawImage(img, 0, 0, TEX, TEX);
+            else {
+                const gr = g.createLinearGradient(100, 0, 900, 0); gr.addColorStop(0, '#FF007A'); gr.addColorStop(1, '#00C8FF');
+                g.fillStyle = gr; g.font = 'bold 300px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('F&SS', TEX / 2, TEX / 2);
+            }
+            ballTex.needsUpdate = true;
         }
-        nodesGroup.position.set(12, 0, -5);
+        drawBall(null);
+        const logoImg = new Image();
+        logoImg.onload = () => drawBall(logoImg);
+        logoImg.src = 'logo.png?v=3';
+
+        // Posizioni delle piastrelle sulla sfera
+        const tilePos = [];
+        const TILE = 0.46, BANDS = Math.round(Math.PI * BALL_R / TILE);
+        for (let i = 0; i < BANDS; i++) {
+            const lat = -Math.PI / 2 + (i + 0.5) * Math.PI / BANDS;
+            const n = Math.max(4, Math.round(2 * Math.PI * BALL_R * Math.cos(lat) / TILE));
+            for (let j = 0; j < n; j++) {
+                const lon = (j + (i % 2) * 0.5) * 2 * Math.PI / n;
+                tilePos.push([Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)]);
+            }
+        }
+        // Ogni piastrella è un quadrato piatto che mostra il pezzetto di logo che le sta sotto (proiezione frontale:
+        // davanti il logo è dritto, dietro è specchiato)
+        const tileGeo = new THREE.PlaneGeometry(TILE * 0.9, TILE * 0.9);
+        const uvA = new Float32Array(tilePos.length * 4), uvB = new Float32Array(tilePos.length * 4);
+        const tileMat = new THREE.MeshBasicMaterial({ map: ballTex, transparent: true, opacity: 1, side: THREE.DoubleSide });
+        tileMat.onBeforeCompile = (sh) => {
+            sh.vertexShader = sh.vertexShader
+                .replace('#include <common>', '#include <common>\nattribute vec4 aUvA;\nattribute vec4 aUvB;')
+                .replace('#include <uv_vertex>', '#ifdef USE_MAP\n vUv = ( uvTransform * vec3( aUvA.xy + position.x * aUvA.zw + position.y * aUvB.xy, 1.0 ) ).xy;\n#endif');
+        };
+        const tiles = new THREE.InstancedMesh(tileGeo, tileMat, tilePos.length);
+        const e = new THREE.Vector3(), f = new THREE.Vector3(), nrm = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), m4 = new THREE.Matrix4();
+        const baseB = [], phase = [];
+        tilePos.forEach((v, i) => {
+            nrm.set(v[0], v[1], v[2]);
+            e.crossVectors(up, nrm); if (e.lengthSq() < 1e-6) e.set(1, 0, 0); e.normalize();
+            f.crossVectors(nrm, e).normalize();
+            m4.makeBasis(e, f, nrm); m4.setPosition(v[0] * BALL_R, v[1] * BALL_R, v[2] * BALL_R);
+            tiles.setMatrixAt(i, m4);
+            const sg = v[2] >= 0 ? 1 : -1;
+            uvA.set([0.5 + 0.5 * sg * v[0], 0.5 + 0.5 * v[1], 0.5 * sg * e.x / BALL_R, 0.5 * e.y / BALL_R], i * 4);
+            uvB.set([0.5 * sg * f.x / BALL_R, 0.5 * f.y / BALL_R, 0, 0], i * 4);
+            baseB.push(0.86 + Math.random() * 0.14);
+            phase.push(Math.random() * 6.283);
+            tiles.setColorAt(i, new THREE.Color(1, 1, 1));
+        });
+        tileGeo.setAttribute('aUvA', new THREE.InstancedBufferAttribute(uvA, 4));
+        tileGeo.setAttribute('aUvB', new THREE.InstancedBufferAttribute(uvB, 4));
+        const tmpCol = new THREE.Color();
+        function sparkle(t) {
+            for (let i = 0; i < tilePos.length; i++) {
+                const k = Math.max(0, Math.sin(t * 1.6 + phase[i]));
+                const b = baseB[i] * (0.82 + 0.12 * k) + 0.9 * Math.pow(k, 22); // luce di base + lampo
+                tmpCol.setRGB(b, b, b);
+                tiles.setColorAt(i, tmpCol);
+            }
+            tiles.instanceColor.needsUpdate = true;
+        }
+        // nucleo scuro: riempie le fughe tra le piastrelle
+        const innerMat = new THREE.MeshBasicMaterial({ color: 0x1a2060, transparent: true, opacity: 1 });
+        const icosahedron = new THREE.Group(); // la palla
+        icosahedron.add(new THREE.Mesh(new THREE.SphereGeometry(BALL_R - 0.12, 32, 24), innerMat), tiles);
+        icosahedron.position.set(15, 2, -5);
+        scene.add(icosahedron);
+        // filo a cui è appesa la palla
+        const hang = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 40, 8), new THREE.MeshBasicMaterial({ color: 0xc7d2fe }));
+        scene.add(hang);
+        const nodesGroup = new THREE.Group(); // (non più usato, tenuto per compatibilità)
         scene.add(nodesGroup);
 
-        const particlesCount = 800;
-        const positions = new Float32Array(particlesCount * 3);
-        for (let i = 0; i < particlesCount * 3; i++) positions[i] = (Math.random() - 0.5) * 90;
-        const particlesGeometry = new THREE.BufferGeometry();
-        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        const particlesMaterial = new THREE.PointsMaterial({ color: 0x00F0FF, size: 0.5, transparent: true, opacity: 0.7 });
-        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
-        scene.add(particlesMesh);
+        // ===== Logo 3D dentro la sfera: moneta che gira su se stessa =====
+        const coin = new THREE.Group();
+        const COIN_R = 5.4, COIN_T = 0.5;
+        // Texture di riserva (se logo.png non si carica): disco chiaro con la sigla F&SS
+        function fallbackTexture() {
+            const c = document.createElement('canvas'); c.width = c.height = 512;
+            const g = c.getContext('2d');
+            g.fillStyle = '#F4F6FF'; g.beginPath(); g.arc(256, 256, 250, 0, Math.PI * 2); g.fill();
+            const gr = g.createLinearGradient(60, 0, 450, 0); gr.addColorStop(0, '#FF007A'); gr.addColorStop(1, '#00C8FF');
+            g.fillStyle = gr; g.font = 'bold 150px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+            g.fillText('F&SS', 256, 256);
+            return new THREE.CanvasTexture(c);
+        }
+        const faceMat = new THREE.MeshBasicMaterial({ map: fallbackTexture(), transparent: true, alphaTest: 0.05 });
+        new THREE.TextureLoader().load('logo.png?v=3', (tex) => { faceMat.map = tex; faceMat.needsUpdate = true; }, undefined, () => {});
+        const front = new THREE.Mesh(new THREE.CircleGeometry(COIN_R, 64), faceMat);
+        front.position.z = COIN_T / 2;
+        const back = new THREE.Mesh(new THREE.CircleGeometry(COIN_R, 64), faceMat);
+        back.position.z = -COIN_T / 2;
+        back.rotation.y = Math.PI;
+        const rim = new THREE.Mesh(
+            new THREE.CylinderGeometry(COIN_R, COIN_R, COIN_T, 64, 1, true),
+            new THREE.MeshBasicMaterial({ color: 0xFF007A, side: THREE.DoubleSide })
+        );
+        rim.rotation.x = Math.PI / 2;
+        coin.add(front, back, rim);
+        // (la moneta separata non serve più: il logo è la palla)
+
+        // Posizione: a destra su schermo largo, al centro su telefono
+        function placeBall() {
+            const narrow = (window.innerWidth / window.innerHeight) < 1;
+            const x = narrow ? 2.5 : 15, y = narrow ? 1.5 : 2;   // un po' più in alto e a destra
+            icosahedron.position.set(x, y, -5);
+            nodesGroup.position.set(x, y, -5);
+            hang.position.set(x, y + BALL_R + 20, -5);
+            coin.position.set(x, y, -5);
+            const mob = (window.innerWidth / window.innerHeight) < 1;
+            faceMat.opacity = mob ? 0.4 : 1;
+            tileMat.opacity = mob ? 0.32 : 1; innerMat.opacity = mob ? 0.32 : 1;   // su telefono la palla è più tenue: il testo resta leggibile
+        }
+        placeBall();
+
+        
 
         let mouseX = 0, mouseY = 0;
         window.addEventListener('mousemove', (event) => {
@@ -508,15 +745,55 @@
             mouseY = (event.clientY / window.innerHeight - 0.5) * 2;
         });
 
+        // ===== Clic sulla palla: si ferma e mostra bene il logo aziendale =====
+        let stopped = false, coinK = 0;
+        const backing = new THREE.Mesh(new THREE.CircleGeometry(COIN_R + 0.35, 64),
+            new THREE.MeshBasicMaterial({ color: 0x121B58, transparent: true, opacity: 0 }));
+        backing.position.z = COIN_T / 2 - 0.02;
+        coin.add(backing);
+        coin.visible = false; scene.add(coin);
+        const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+        function overBall(e) {
+            ndc.set(e.clientX / window.innerWidth * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+            ray.setFromCamera(ndc, camera);
+            return ray.ray.intersectSphere(new THREE.Sphere(icosahedron.position.clone(), BALL_R), new THREE.Vector3()) !== null;
+        }
+        const SKIP = 'a,button,input,textarea,select,label,.service-card,.contact-box,nav,header,footer';
+        window.addEventListener('click', (e) => {
+            if (e.target.closest && e.target.closest(SKIP)) return;
+            if (overBall(e)) stopped = !stopped;
+        });
+        window.addEventListener('mousemove', (e) => {
+            const t = e.target;
+            document.body.style.cursor = (!(t.closest && t.closest(SKIP)) && overBall(e)) ? 'pointer' : '';
+        });
+
         function animate() {
             requestAnimationFrame(animate);
-            icosahedron.rotation.x += 0.004;
-            icosahedron.rotation.y += 0.006;
-            nodesGroup.rotation.x += 0.004;
-            nodesGroup.rotation.y += 0.006;
-            particlesMesh.rotation.y += 0.0008;
-            camera.position.x += (mouseX * 4 - camera.position.x) * 0.05;
-            camera.position.y += (-mouseY * 4 - camera.position.y) * 0.05;
+            const TAU = Math.PI * 2;
+            if (stopped) {
+                // porta la palla di fronte (logo dritto) e la ferma
+                const target = Math.round(icosahedron.rotation.y / TAU) * TAU;
+                icosahedron.rotation.y += (target - icosahedron.rotation.y) * 0.08;
+                coinK += (1 - coinK) * 0.08;
+            } else {
+                icosahedron.rotation.y += 0.008;   // gira solo sul filo, come una vera palla da discoteca (niente ribaltamento)
+                coinK += (0 - coinK) * 0.1;
+            }
+            sparkle(performance.now() / 1000);
+            // logo in primo piano, nitido, davanti alla palla
+            coin.visible = coinK > 0.01;
+            if (coin.visible) {
+                const cz = icosahedron.position.z + BALL_R + 0.6;
+                const persp = (camera.position.z - cz) / (camera.position.z - icosahedron.position.z);   // compensa la prospettiva: logo centrato sulla palla
+                coin.position.set(icosahedron.position.x * persp, icosahedron.position.y * persp, cz);
+                coin.rotation.set(0, 0, 0);
+                const sc = 0.55 + 0.45 * coinK; coin.scale.set(sc, sc, sc);
+                faceMat.opacity = coinK; backing.material.opacity = 0.9 * coinK;
+            }
+            const mx = stopped ? 0 : mouseX, my = stopped ? 0 : mouseY;
+            camera.position.x += (mx * 4 - camera.position.x) * 0.05;
+            camera.position.y += (-my * 4 - camera.position.y) * 0.05;
             camera.lookAt(scene.position);
             renderer.render(scene, camera);
         }
@@ -526,7 +803,94 @@
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
+            placeBall();
         });
+
+    </script>
+    <script>
+        // ===== Pac-Man nelle corsie libere tra le sezioni =====
+        (function () {
+            const lanes = Array.from(document.querySelectorAll('canvas.pac-lane'));
+            const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const st = lanes.map((cv, i) => ({ cv, ctx: cv.getContext('2d'), dir: i % 2 ? -1 : 1, x: 0, mouth: 0, wait: 0, W: 0, H: 0, r: 0 }));
+            function size(o) {
+                const d = Math.min(window.devicePixelRatio || 1, 2);
+                o.W = o.cv.clientWidth; o.H = o.cv.clientHeight;
+                o.cv.width = o.W * d; o.cv.height = o.H * d;
+                o.ctx.setTransform(d, 0, 0, d, 0, 0);
+                o.r = o.W < 600 ? 15 : 20;
+                o.x = o.dir === 1 ? -o.r * 2 : o.W + o.r * 2;
+            }
+            // Sensi di marcia alternati tra le corsie VISIBILI: una va, la successiva viene
+            function assignDirs() {
+                let k = 0;
+                st.forEach((o) => {
+                    size(o);
+                    if (o.W > 0) {
+                        o.dir = (k % 2) ? -1 : 1; k++;
+                        o.x = o.dir === 1 ? -o.r * 2 : o.W + o.r * 2;
+                        o.wait = 0;
+                    }
+                });
+            }
+            assignDirs();
+            window.addEventListener('resize', assignDirs);
+            function draw(o) {
+                const { ctx, W, H, r } = o, y = H / 2, sp = W < 600 ? 2.2 : 3;
+                if (!W) { size(o); if (o.W) assignDirs(); return; }
+                ctx.clearRect(0, 0, W, H);
+                if (o.wait > 0) { o.wait--; return; }
+                o.x += sp * o.dir; o.mouth += 0.18;
+                const gap = r * 1.6;
+                ctx.fillStyle = 'rgba(0,240,255,0.85)';
+                for (let dx = 0; dx <= W; dx += gap) {
+                    if ((o.dir === 1 && dx > o.x + r) || (o.dir === -1 && dx < o.x - r)) {
+                        ctx.beginPath(); ctx.arc(dx, y, 3.2, 0, Math.PI * 2); ctx.fill();
+                    }
+                }
+                const open = (Math.sin(o.mouth) + 1) / 2 * 0.65 + 0.05;
+                const base = o.dir === 1 ? 0 : Math.PI;
+                ctx.save(); ctx.shadowColor = 'rgba(255,230,0,0.7)'; ctx.shadowBlur = 16;
+                ctx.fillStyle = '#FFE600'; ctx.beginPath(); ctx.moveTo(o.x, y);
+                ctx.arc(o.x, y, r, base + open, base + Math.PI * 2 - open);
+                ctx.closePath(); ctx.fill(); ctx.restore();
+                if ((o.dir === 1 && o.x > W + r * 2) || (o.dir === -1 && o.x < -r * 2)) {
+                    o.x = o.dir === 1 ? -r * 2 : W + r * 2; o.wait = 90; // ricomincia dallo stesso lato: il senso di marcia non cambia
+                }
+            }
+            function loop() { requestAnimationFrame(loop); st.forEach(draw); }
+            if (!still) loop();
+        })();
+    </script>
+    <script>
+        // Scritta d'apertura "digitata" al computer, con cursore lampeggiante
+        (function () {
+            const p = document.querySelector('.hero-desc'); if (!p) return;
+            const full = p.textContent.trim();
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            p.setAttribute('aria-label', full);
+            p.classList.add('type-box');
+            p.innerHTML = '<span class="type-ghost" aria-hidden="true"></span><span class="type-live" aria-hidden="true"></span>';
+            const ghost = p.firstChild, live = p.lastChild;
+            ghost.textContent = full;
+            const cur = document.createElement('span'); cur.className = 'type-cursor';
+            let i = 0, dir = 1;
+            function show() { live.textContent = full.slice(0, i); live.appendChild(cur); }
+            show();
+            function tick() {
+                show();
+                if (dir === 1) {
+                    if (i < full.length) {
+                        const c = full[i]; i++;
+                        setTimeout(tick, /[,.;)]/.test(c) ? 420 : 95 + Math.random() * 60);   // scrittura lenta
+                    } else { dir = -1; setTimeout(tick, 4000); }                              // frase completa: pausa
+                } else {
+                    if (i > 0) { i = Math.max(0, i - 3); setTimeout(tick, 28); }              // cancella
+                    else { dir = 1; setTimeout(tick, 900); }                                  // riparte
+                }
+            }
+            setTimeout(tick, 900);
+        })();
     </script>
 </body>
 </html>
