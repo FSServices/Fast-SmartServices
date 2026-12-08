@@ -210,6 +210,25 @@
             .menu-btn { position: relative; z-index: 1300; }
         }
 
+
+        /* ===== Riprogetto: più ordine ===== */
+        body::before { display: none !important; }                       /* niente riga di scansione */
+        body::after { background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 3px, rgba(0,0,0,0.035) 3px, rgba(0,0,0,0.035) 4px); }
+        .term { max-width: 640px; border: 1px solid rgba(0,216,255,0.55); border-radius: 12px; background: rgba(6,4,26,0.78); box-shadow: 0 0 24px rgba(0,216,255,0.18); margin-bottom: 1.6rem; overflow: hidden; text-align: left; }
+        .term-bar { display: flex; align-items: center; gap: 7px; padding: 9px 14px; background: rgba(0,216,255,0.10); border-bottom: 1px solid rgba(0,216,255,0.35); }
+        .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--neon-magenta); display: block; }
+        .term-bar i:nth-child(2) { background: #FFE066; } .term-bar i:nth-child(3) { background: var(--neon-cyan); }
+        .term-bar span { margin-left: 8px; font-family: 'Press Start 2P', monospace; font-size: 0.55rem; color: var(--text-muted); }
+        .term .hero-desc { margin: 0; padding: 1.2rem 1.3rem 1.3rem; max-width: none; }
+        .term .type-live { left: 1.3rem; right: 1.3rem; top: 1.2rem; }
+        .badges { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 1.4rem 0 0.6rem; }
+        .badges li { padding: 5px 12px; border: 1px solid rgba(0,216,255,0.5); border-radius: 50px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.6px; color: var(--text-muted); background: rgba(0,216,255,0.07); }
+        .filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: -1.6rem 0 2.2rem; }
+        .filters .btn-cta.f-on { background: rgba(255,0,122,0.55); color: #fff; }
+        .service-card.hide { display: none; }
+        .services-grid.filtered .pac-lane { display: none !important; }
+        @media (max-width: 968px) { .term, .badges { margin-left: auto; margin-right: auto; } .badges { justify-content: center; } }
+
         /* Hero */
         .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 6rem; }
         .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: center; }
@@ -389,11 +408,16 @@
                         <div class="hero-tag">Consulenza e formazione</div>
                         <h1 class="hero-title">Consulenze <span class="cyan-text">informatiche</span> e <span class="magenta-text">formazione</span></h1>
                         <div class="ball-slot" aria-hidden="true"></div>
-                        <p class="hero-desc">Fast&amp;Smart Services offre consulenze informatiche, formazione online, corsi secondo il decreto interministeriale del 6 marzo 2013 (corsi PES/PAV/PEI secondo la norma CEI 11-27 e corsi sulla sicurezza sul lavoro (D.Lgs. 81/08)), corsi di metodo di studio per studenti e lezioni private in matematica, elettrotecnica ed elettronica.</p>
+                        <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>fast&amp;smart.exe</span></div>
+                            <p class="hero-desc">Fast&amp;Smart Services offre consulenze informatiche, formazione online, corsi secondo il decreto interministeriale del 6 marzo 2013 (corsi PES/PAV/PEI secondo la norma CEI 11-27 e corsi sulla sicurezza sul lavoro (D.Lgs. 81/08)), corsi di metodo di studio per studenti e lezioni private in matematica, elettrotecnica ed elettronica.</p>
+                        </div>
                         <div class="hero-actions">
                             <a href="#contatti" class="btn-cta">Contattaci</a>
                             <a href="#servizi" class="btn-cta">Servizi</a>
                         </div>
+                        <ul class="badges" aria-label="Aree di competenza">
+                            <li>CEI 11-27</li><li>D.Lgs. 81/08</li><li>D.I. 6/3/2013</li><li>ROCO+F&trade;</li><li>Porto Mantovano (MN)</li>
+                        </ul>
                         <canvas class="pac-lane hero-lane" aria-hidden="true"></canvas>
                     </div>
                     <div class="hero-logo">
@@ -409,9 +433,15 @@
                 <div class="section-header reveal">
                     <div class="section-subtitle">Servizi</div>
                 </div>
+                <div class="filters" role="tablist" aria-label="Filtra i servizi">
+                    <button class="btn-cta f-on" data-f="all" type="button">Tutti</button>
+                    <button class="btn-cta" data-f="sicurezza" type="button">Sicurezza</button>
+                    <button class="btn-cta" data-f="informatica" type="button">Informatica e AI</button>
+                    <button class="btn-cta" data-f="studio" type="button">Studio</button>
+                </div>
                 <div class="services-grid">
 
-                    <div class="service-card reveal">
+                    <div class="service-card reveal" data-cat="sicurezza">
                         <div class="card-icon">⚡</div>
                         <h3>Sicurezza Elettrica PES / PAV / PEI</h3>
                         <p>Formazione sul rischio elettrico per il personale che lavora su impianti elettrici, secondo la norma CEI 11-27 e il D.Lgs. 81/08 (artt. 80-83).</p>
@@ -432,7 +462,7 @@
                     <canvas class="pac-lane m-only" aria-hidden="true"></canvas>
 
 
-                    <div class="service-card reveal">
+                    <div class="service-card reveal" data-cat="informatica">
                         <div class="card-icon">💻</div>
                         <h3>Consulenze Informatiche</h3>
                         <p>Consulenza informatica per aziende e professionisti: analisi dei sistemi in uso, organizzazione dei processi digitali e supporto tecnico.</p>
@@ -446,7 +476,7 @@
                     <canvas class="pac-lane m-only" aria-hidden="true"></canvas>
 
 
-                    <div class="service-card reveal">
+                    <div class="service-card reveal" data-cat="informatica">
                         <div class="card-icon">💾</div>
                         <h3>Formazione Online</h3>
                         <p>Corsi online sulle competenze digitali, rivolti a lavoratori e professionisti.</p>
@@ -460,7 +490,7 @@
 <canvas class="pac-lane m-only" aria-hidden="true"></canvas>
 
 
-                    <div class="service-card reveal">
+                    <div class="service-card reveal" data-cat="sicurezza">
                         <div class="card-icon">🛡️</div>
                         <h3>Sicurezza sul Lavoro (D.Lgs. 81/08)</h3>
                         <p>Corsi e consulenza sulla salute e sicurezza nei luoghi di lavoro, nell'area dei rischi tecnici.</p>
@@ -480,7 +510,7 @@
                     <canvas class="pac-lane m-only" aria-hidden="true"></canvas>
 
 
-                    <div class="service-card reveal">
+                    <div class="service-card reveal" data-cat="studio">
                         <div class="card-icon">📐</div>
                         <h3>Ripetizioni</h3>
                         <p>Lezioni individuali per studenti, in presenza o online, su matematica, elettrotecnica, elettronica e informatica.</p>
@@ -495,7 +525,7 @@
                     <canvas class="pac-lane m-only" aria-hidden="true"></canvas>
 
 
-                    <div class="service-card reveal">
+                    <div class="service-card reveal" data-cat="studio">
                         <div class="card-icon">📚</div>
                         <h3>Metodo di studio</h3>
                         <p>Lezioni per imparare a organizzare lo studio: come pianificare il tempo, leggere e riassumere un testo, preparare verifiche e interrogazioni.</p>
@@ -510,7 +540,7 @@
 <canvas class="pac-lane m-only" aria-hidden="true"></canvas>
 
 
-                    <div class="service-card reveal">
+                    <div class="service-card reveal" data-cat="informatica">
                         <div class="card-icon">🤖</div>
                         <h3>Intelligenza Artificiale consapevole: metodo ROCO+F&trade;</h3>
                         <p>Formazione sull'uso dell'intelligenza artificiale con il metodo didattico ROCO+F&trade;: imparare a dare all'IA un ruolo, un obiettivo, un contesto e un risultato atteso, e a verificare e migliorare le risposte con il feedback. Per scuole, studenti, docenti, genitori e aziende.</p>
@@ -525,7 +555,7 @@
 
                     <canvas class="pac-lane m-only" aria-hidden="true"></canvas>
 
-                    <div class="service-card reveal">
+                    <div class="service-card reveal" data-cat="informatica">
                         <div class="card-icon">📱</div>
                         <h3>Sviluppo di app su misura</h3>
                         <p>Progettazione e sviluppo di app e sistemi software su misura per aziende. Un esempio è il sistema di monitoraggio e allerta Humidex: controlla ogni giorno i dati meteo della zona, calcola l'indice di caldo e invia in automatico le segnalazioni via email, a supporto della valutazione del microclima secondo il D.Lgs. 81/08.</p>
@@ -812,7 +842,6 @@
             nodesGroup.position.set(x, y, -5);
             hang.scale.y = 1;
             hang.position.set(x, y + BALL_R + 20, -5);
-            coin.position.set(x, y, -5);
             icosahedron.scale.set(1, 1, 1);
             faceMat.opacity = 1; tileMat.opacity = 1; innerMat.opacity = 1;   // colori pieni su tutti gli schermi
         }
@@ -846,7 +875,7 @@
         });
 
         // ===== Clic sulla palla: si ferma e mostra bene il logo aziendale =====
-        let stopped = false, coinK = 0;
+        let disco = false, coinK = 0;   // di base il logo sta davanti alla palla; con il clic si passa alla palla da discoteca
         let swingA = 0, swingW = 0, hovering = false;   // dondolo: angolo e velocità angolare
         const backing = new THREE.Mesh(new THREE.CircleGeometry(COIN_R + 0.35, 64),
             new THREE.MeshBasicMaterial({ color: 0x121B58, transparent: true, opacity: 0 }));
@@ -862,7 +891,7 @@
         const SKIP = 'a,button,input,textarea,select,label,.service-card,.contact-box,nav,header,footer';
         window.addEventListener('click', (e) => {
             if (e.target.closest && e.target.closest(SKIP)) return;
-            if (overBall(e)) { stopped = !stopped; swingW += 0.6; }
+            if (overBall(e)) { disco = !disco; swingW += 0.6; }
         });
         window.addEventListener('mousemove', (e) => {
             const t = e.target;
@@ -875,15 +904,8 @@
         function animate() {
             requestAnimationFrame(animate);
             const TAU = Math.PI * 2;
-            if (stopped) {
-                // porta la palla di fronte (logo dritto) e la ferma
-                const target = Math.round(icosahedron.rotation.y / TAU) * TAU;
-                icosahedron.rotation.y += (target - icosahedron.rotation.y) * 0.08;
-                coinK += (1 - coinK) * 0.08;
-            } else {
-                icosahedron.rotation.y += 0.008;   // gira solo sul filo, come una vera palla da discoteca (niente ribaltamento)
-                coinK += (0 - coinK) * 0.1;
-            }
+            icosahedron.rotation.y += 0.008;   // gira solo sul filo, come una vera palla da discoteca
+            coinK += ((disco ? 0 : 1) - coinK) * 0.08;
             sparkle(performance.now() / 1000);
             // logo in primo piano, nitido, davanti alla palla
             coin.visible = coinK > 0.01;
@@ -892,10 +914,10 @@
                 const persp = (camera.position.z - cz) / (camera.position.z - icosahedron.position.z);   // compensa la prospettiva: logo centrato sulla palla
                 coin.position.set(icosahedron.position.x * persp, icosahedron.position.y * persp, cz);
                 coin.rotation.set(0, 0, 0);
-                const sc = (0.55 + 0.45 * coinK) * bs; coin.scale.set(sc, sc, sc);
+                const sc = (0.55 + 0.45 * coinK) * 0.84 * bs; coin.scale.set(sc, sc, sc);
                 faceMat.opacity = coinK; backing.material.opacity = 0.9 * coinK;
             }
-            const mx = stopped ? 0 : mouseX, my = stopped ? 0 : mouseY;
+            const mx = mouseX, my = mouseY;
             camera.position.x += (mx * 4 - camera.position.x) * 0.05;
             camera.position.y += (-my * 4 - camera.position.y) * 0.05;
             camera.lookAt(scene.position);
@@ -1044,6 +1066,20 @@
                     c.addEventListener('mouseleave', () => { c.style.transform = ''; });
                 });
             }
+        })();
+    </script>
+    <script>
+        // Filtri dei servizi
+        (function () {
+            const btns = document.querySelectorAll('.filters [data-f]');
+            const cards = document.querySelectorAll('.service-card');
+            const grid = document.querySelector('.services-grid');
+            btns.forEach((b) => b.addEventListener('click', () => {
+                const f = b.dataset.f;
+                btns.forEach((x) => x.classList.toggle('f-on', x === b));
+                cards.forEach((c) => c.classList.toggle('hide', f !== 'all' && c.dataset.cat !== f));
+                grid.classList.toggle('filtered', f !== 'all');
+            }));
         })();
     </script>
 </body>
